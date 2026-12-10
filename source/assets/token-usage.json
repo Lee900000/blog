@@ -1,25 +1,25 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-10T15:15:11.603Z",
+  "generatedAt": "2026-12-10T23:00:59.082Z",
   "timezone": "Asia/Tokyo",
   "days": 124,
   "totals": {
-    "inputTokens": 112755930,
-    "outputTokens": 30967494,
-    "cacheCreationTokens": 122339946,
-    "cacheReadTokens": 6560585559,
-    "costUsd": 4636.818226925003,
-    "totalTokens": 6826648929
+    "inputTokens": 112755964,
+    "outputTokens": 30988133,
+    "cacheCreationTokens": 122381892,
+    "cacheReadTokens": 6564309024,
+    "costUsd": 4638.4966294250025,
+    "totalTokens": 6830435013
   },
   "agents": [
     {
       "id": "claude-code",
       "name": "Claude Code",
-      "inputTokens": 109036,
-      "outputTokens": 24604517,
-      "cacheCreationTokens": 122339946,
-      "cacheReadTokens": 4885335655,
-      "costUsd": 2802.8833139249996,
+      "inputTokens": 109070,
+      "outputTokens": 24625156,
+      "cacheCreationTokens": 122381892,
+      "cacheReadTokens": 4889059120,
+      "costUsd": 2804.5617164249998,
       "models": [
         "claude-sonnet-5",
         "claude-opus-5",
@@ -30,7 +30,7 @@
         "claude-haiku-4-5-20251001",
         "claude-haiku-5-5"
       ],
-      "totalTokens": 5032389154
+      "totalTokens": 5036175238
     },
     {
       "id": "codex",
@@ -6182,18 +6182,18 @@
       }
     },
     "2026-12-11": {
-      "inputTokens": 2,
-      "outputTokens": 144,
-      "cacheCreationTokens": 48,
-      "cacheReadTokens": 247455,
-      "costUsd": 0.0766905,
+      "inputTokens": 36,
+      "outputTokens": 20783,
+      "cacheCreationTokens": 41994,
+      "cacheReadTokens": 3970920,
+      "costUsd": 1.755093,
       "models": {
         "claude-sonnet-5-5": {
-          "inputTokens": 2,
-          "outputTokens": 144,
-          "cacheCreationTokens": 48,
-          "cacheReadTokens": 247455,
-          "costUsd": 0.0766905,
+          "inputTokens": 36,
+          "outputTokens": 20783,
+          "cacheCreationTokens": 41994,
+          "cacheReadTokens": 3970920,
+          "costUsd": 1.755093,
           "costComplete": true
         }
       },
