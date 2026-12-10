@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>简易期权询价和到期损益原型</title>
+<style>
+:root{color-scheme:light;--bg:#f4f6f8;--card:#fcfcfb;--ink:#17202b;--sub:#566273;--line:#dce1e8;--acc:#2a78d6;--soft:#e8eff9;--up:#137a4b;--down:#c23a48;--upbg:#e7f4ed;--downbg:#fbeaec;--warnbg:#fbefd2;--warn:#6b4600}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#11161d;--card:#1a1a19;--ink:#e8edf3;--sub:#9eabbc;--line:#2b3644;--acc:#7fb0f5;--soft:#1d2c42;--up:#4cc38a;--down:#ee7782;--upbg:#14291f;--downbg:#2e171b;--warnbg:#33280f;--warn:#f0c267}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "PingFang SC","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif}
+main{max-width:1080px;margin:0 auto;padding:26px 16px 64px}
+h1{font-size:28px;margin:0 0 4px;line-height:1.35}
+h2{font-size:22px;margin:46px 0 8px;scroll-margin-top:56px}
+h3{font-size:17px;margin:22px 0 6px}
+p{margin:8px 0}a{color:var(--acc)}ul{margin:6px 0;padding-left:20px}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;gap:8px;overflow-x:auto;padding:10px 0}
+nav a{white-space:nowrap;border:1px solid var(--line);background:var(--card);border-radius:20px;padding:2px 13px;text-decoration:none;font-size:14px}
+.sub{color:var(--sub);font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-top:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.grid h3{margin-top:0}
+.note{background:var(--warnbg);color:var(--warn);border-radius:8px;padding:10px 14px;margin-top:12px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px;min-width:560px}
+th,td{border-bottom:1px solid var(--line);padding:8px 12px 8px 0;text-align:left;vertical-align:top}
+th{color:var(--sub);font-weight:500}
+code{background:var(--soft);border-radius:4px;padding:0 5px;font-size:13px}
+.tag{display:inline-block;font-size:12px;border:1px solid var(--sub);color:var(--sub);border-radius:4px;padding:0 4px;line-height:1.5}
+sup a{text-decoration:none}
+button,input{font:inherit;font-size:14px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:4px 10px}
+button{cursor:pointer}button:disabled{opacity:.5;cursor:not-allowed}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.map{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,1fr);gap:8px;font-size:14px}
+.map>div{border:1.5px dashed var(--acc);border-radius:8px;padding:8px 12px;background:var(--card)}
+.map .a,.map .b{grid-column:1/3}.map .d{grid-row:span 2}
+.num{display:inline-block;background:var(--acc);color:var(--bg);border-radius:50%;width:20px;height:20px;text-align:center;line-height:20px;font-size:12px;margin-right:6px}
+.proto{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:12px;align-items:start}
+.pills{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px}
+.pills button{white-space:nowrap}
+[aria-pressed="true"]{background:var(--soft);border-color:var(--acc)}
+.chain{min-width:0;text-align:right;font-variant-numeric:tabular-nums;font-size:13px}
+.chain th,.chain td{text-align:center;padding:3px 3px}
+.chain td button{width:100%;padding:2px 4px;border-color:transparent;background:transparent;font-size:13px}
+.chain td button[aria-pressed="true"]{border-color:var(--acc);background:var(--soft)}
+.chain .itmc{background:var(--upbg)}.chain .itmp{background:var(--downbg)}
+.chain .spot td{border-bottom:2px solid var(--ink);padding:0;font-weight:700}
+.side button{width:50%}
+.side button.buy[aria-pressed="true"]{background:var(--upbg);border-color:var(--up);color:var(--up)}
+.side button.sell[aria-pressed="true"]{background:var(--downbg);border-color:var(--down);color:var(--down)}
+dl{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;margin:8px 0;font-size:14px}
+dt{color:var(--sub)}dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
+.go{width:100%;padding:8px;font-weight:700}
+svg{width:100%;height:auto;display:block}svg text{fill:var(--sub);font-size:11px}
+ol.src{font-size:14px;padding-left:22px}ol.src li{overflow-wrap:anywhere}
+@media (max-width:820px){.proto{grid-template-columns:minmax(0,1fr)}.chain .x{display:none}}
+@media (max-width:560px){.map{grid-template-columns:minmax(0,1fr)}.map .a,.map .b,.map .d{grid-column:auto;grid-row:auto}}
+</style>
+<style>main{padding:8px 12px 12px}.card{margin-top:6px}.grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}button:disabled{cursor:default}@media(max-width:560px){.res{grid-template-columns:88px minmax(0,1fr) 62px;gap:6px}}</style>
+</head>
+<body><main aria-label="简易期权询价和到期损益原型">
+<div class="pills" id="exp" aria-label="到期日"></div>
+<div class="proto">
+<div class="card" style="padding:8px">
+<table class="chain" id="chain"></table>
+<p class="sub">“付”＝你买入要付的价，“收”＝你卖出能拿的价。有底色＝当前已有内在价值（价内）。</p>
+</div>
+<div class="card">
+<b id="name"></b>
+<div class="side" style="display:flex;gap:6px;margin:8px 0"><button class="buy" id="bb">买入</button><button class="sell" id="bs">卖出</button></div>
+<p class="sub" id="say"></p>
+<label for="qty">数量（BTC，最小 0.01）</label>
+<input id="qty" required type="number" min="0.01" step="0.01" value="0.01" style="width:100%">
+<dl id="info" aria-live="polite"></dl>
+<button class="go" id="go"></button>
+<p class="sub" id="done" aria-live="polite"></p>
+<svg id="pay" viewBox="0 0 270 130" role="img" aria-label="到期损益图"></svg>
+</div>
+</div>
+</main>
+<script>
+const $=id=>document.getElementById(id),S=47600;
+const f=(x,d=2)=>x.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d}),i0=x=>x.toLocaleString('en-US');
+function N(x){const t=1/(1+0.2316419*Math.abs(x)),d=Math.exp(-x*x/2)/2.5066282746,p=d*t*(0.31938153+t*(-0.356563782+t*(1.781477937+t*(-1.821255978+t*1.330274429))));return x>0?1-p:p}
+function bs(k,t,v,call){const a=(Math.log(S/k)+v*v*t/2)/(v*Math.sqrt(t)),b=a-v*Math.sqrt(t);return {p:call?S*N(a)-k*N(b):k*N(-b)-S*N(-a),d:call?N(a):N(a)-1}}
+const EXP=[['明天',1,'261211'],['3 天',3,'261213'],['8 天',8,'261218'],['29 天',29,'270108']];
+const STRIKES=[45000,46000,46500,47000,47500,48000,48500,49000,50000];
+let ex=0,k=47500,call=true,buy=true,left=0,timer,confirmed=false;
+const quote=(strike,c)=>{const q=bs(strike,EXP[ex][1]/365,.88,c),h=Math.max(q.p*.1,12);return {ask:q.p+h,bid:Math.max(q.p-h,0),d:q.d}};
+function chain(){
+ let html='<tr><th class="x"></th><th colspan="2">看涨 Call</th><th>行权价</th><th colspan="2">看跌 Put</th><th class="x"></th></tr><tr><th class="x">Delta</th><th>收</th><th>付</th><th></th><th>付</th><th>收</th><th class="x">Delta</th></tr>',spot=false;
+ for(const s of STRIKES){
+  if(!spot&&s>S){html+=`<tr class="spot"><td colspan="7">现价 ${i0(S)}</td></tr>`;spot=true}
+  const c=quote(s,true),p=quote(s,false);
+  const cell=(q,isCall,side)=>{const v=side==='buy'?q.ask:q.bid,cls=(isCall?s<S:s>S)?(isCall?'itmc':'itmp'):'';return `<td class="${cls}"><button data-k="${s}" data-c="${isCall?1:0}" data-b="${side==='buy'?1:0}" aria-pressed="${s===k&&isCall===call&&(side==='buy')===buy}" ${v<1?'disabled':''}>${v<1?'--':f(v,0)}</button></td>`};
+  html+=`<tr><td class="x">${c.d.toFixed(2)}</td>${cell(c,true,'sell')}${cell(c,true,'buy')}<td><b>${i0(s)}</b></td>${cell(p,false,'buy')}${cell(p,false,'sell')}<td class="x">${p.d.toFixed(2)}</td></tr>`;
+ }
+ $('chain').innerHTML=html;
+}
+function panel(){
+ const q=quote(k,call),px=buy?q.ask:q.bid,n=Math.max(+$('qty').value||0,0),ok=$('qty').validity.valid&&n>=0.01&&px>=1,prem=px*n,be=call?k+px:k-px,word=call?'Call':'Put';
+ $('name').textContent=`BTCUSDT-${EXP[ex][2]}-${k}-${word}`.replace(/Call$/,'C').replace(/Put$/,'P');
+ $('bb').setAttribute('aria-pressed',buy);$('bs').setAttribute('aria-pressed',!buy);
+ $('say').textContent=buy?`付权利金，换来到期按 ${i0(k)} ${call?'买进':'卖出'} BTC 的权利。`:`收权利金，到期被指派时必须按 ${i0(k)} ${call?'卖出':'买进'} BTC。`;
+ const gain=buy?(call?'没有上限':f((k-px)*n)+' USDT'):f(prem)+' USDT';
+ const loss=buy?f(prem)+' USDT':(call?'空头期权理论无上限，锁定的 BTC 覆盖交割':'最多 '+f((k-px)*n)+' USDT');
+ const rows=[['单价',f(px)],[buy?'要付权利金':'能收权利金',f(prem)+' USDT'],['最大盈利',gain],['最大亏损',loss],['盈亏平衡价',f(be)],['离现价',(be>S?'+':'')+f((be/S-1)*100)+'%']];
+ if(!buy)rows.push(['要冻结',call?f(n)+' BTC':f(k*n)+' USDT']);
+ rows.push(['立即反向成交的价差',f((q.ask-q.bid)*n)+' USDT']);
+ $('info').innerHTML=rows.map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('');
+ $('go').disabled=!ok||confirmed;
+ $('go').textContent=confirmed?'模拟成交':!ok?'请输入有效数量或换一个报价':left>0?`${buy?'确认买入':'确认卖出'}（报价剩 ${left} 秒）`:timer?'报价已过期，点此刷新':'获取演示报价';
+ chart(px,n||0.01);
+}
+function chart(px,n){
+ const be=call?k+px:k-px,lo=Math.max(0,Math.min(k-5000,S-500,be-500)),hi=Math.max(k+5000,S+500,be+500),pnl=s=>{const v=Math.max(call?s-k:k-s,0);return (buy?v-px:px-v)*n};
+ const pts=[lo,k,hi],m=Math.max(...pts.map(s=>Math.abs(pnl(s))))||1,x=s=>10+(s-lo)/(hi-lo)*250,y=v=>60-v/m*45;
+ $('pay').innerHTML=`<line x1="10" x2="260" y1="60" y2="60" stroke="var(--line)"/><line x1="${x(S)}" x2="${x(S)}" y1="10" y2="110" stroke="var(--sub)" stroke-dasharray="3 3"/><polyline fill="none" stroke="var(--acc)" stroke-width="2" points="${pts.map(s=>x(s)+','+y(pnl(s))).join(' ')}"/><circle cx="${x(be)}" cy="60" r="4" fill="var(--acc)"/><text x="10" y="124">${i0(lo)}</text><text x="260" y="124" text-anchor="end">${i0(hi)}</text><text x="${x(S)}" y="9" text-anchor="middle">现价</text><text x="135" y="124" text-anchor="middle">● 回本点　到期损益</text>`;
+}
+function requote(){clearInterval(timer);confirmed=false;left=10;$('done').textContent='';panel();timer=setInterval(()=>{left--;panel();if(left<=0)clearInterval(timer)},1000)}
+$('exp').innerHTML=EXP.map((e,i)=>`<button data-i="${i}" aria-pressed="${i===0}">${e[0]}到期</button>`).join('');
+$('exp').onclick=e=>{const b=e.target.closest('button');if(!b)return;ex=+b.dataset.i;[...$('exp').children].forEach(c=>c.setAttribute('aria-pressed',c===b));chain();requote()};
+$('chain').onclick=e=>{const b=e.target.closest('button');if(!b)return;k=+b.dataset.k;call=b.dataset.c==='1';buy=b.dataset.b==='1';chain();requote()};
+$('bb').onclick=()=>{buy=true;chain();requote()};$('bs').onclick=()=>{buy=false;chain();requote()};
+$('qty').oninput=()=>{clearInterval(timer);timer=undefined;left=0;confirmed=false;$('done').textContent='';panel()};
+$('go').onclick=()=>{if(left<=0){requote();return}clearInterval(timer);confirmed=true;panel();$('done').textContent='演示：这里会成交并进入“当前仓位”。没有任何真实下单。'};
+chain();panel();
+const frame = window.frameElement;
+if (frame) {
+  const main = document.querySelector('main');
+  const resize = () => { frame.style.height = Math.ceil(main.getBoundingClientRect().height) + 'px'; };
+  resize();
+  new ResizeObserver(resize).observe(main);
+}
+</script>
+</body>
+</html>

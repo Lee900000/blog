@@ -1,0 +1,55 @@
+#options-market-study{color-scheme:light;--bg:#f4f6f8;--card:#fcfcfb;--ink:#17202b;--sub:#566273;--line:#dce1e8;--acc:#2a78d6;--soft:#e8eff9;--pos:#2a78d6;--neg:#e34948;--warnbg:#fbefd2;--warn:#6b4600}
+html[data-theme="dark"] #options-market-study{color-scheme:dark;--bg:#11161d;--card:#1a1a19;--ink:#e8edf3;--sub:#9eabbc;--line:#2b3644;--acc:#7fb0f5;--soft:#1d2c42;--pos:#3987e5;--neg:#e66767;--warnbg:#33280f;--warn:#f0c267}
+#options-market-study *{box-sizing:border-box}
+#options-market-study{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "PingFang SC","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;padding:clamp(10px, 3vw, 24px);border-radius:12px}
+#options-market-study h2{font-size:22px;margin:46px 0 8px;scroll-margin-top:56px}
+#options-market-study h3{font-size:17px;margin:22px 0 6px}
+#options-market-study p{margin:8px 0}
+#options-market-study a{color:var(--acc)}
+#options-market-study nav{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;gap:8px;overflow-x:auto;padding:10px 0}
+#options-market-study nav a{white-space:nowrap;border:1px solid var(--line);background:var(--card);border-radius:20px;padding:2px 13px;text-decoration:none;font-size:14px}
+#options-market-study .sub{color:var(--sub);font-size:14px}
+#options-market-study .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-top:12px}
+#options-market-study .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+#options-market-study .grid h3{margin-top:0}
+#options-market-study .note{background:var(--warnbg);color:var(--warn);border-radius:8px;padding:10px 14px;margin-top:12px}
+#options-market-study .btns{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+#options-market-study button{font:inherit;font-size:14px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:4px 13px;cursor:pointer}
+#options-market-study button[aria-pressed="true"]{background:var(--soft);border-color:var(--acc)}
+#options-market-study :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+#options-market-study input[type=range]{width:100%;accent-color:var(--acc)}
+#options-market-study .big{font-size:30px;font-weight:700;font-variant-numeric:tabular-nums}
+#options-market-study .up{color:var(--pos)}
+#options-market-study .down{color:var(--neg)}
+#options-market-study ol.steps{padding-left:20px;margin:8px 0}
+#options-market-study .scroll{overflow-x:auto}
+#options-market-study table{border-collapse:collapse;width:100%;font-size:14px;min-width:560px}
+#options-market-study th, #options-market-study td{border-bottom:1px solid var(--line);padding:8px 12px 8px 0;text-align:left;vertical-align:top}
+#options-market-study th{color:var(--sub);font-weight:500}
+#options-market-study table.diff{min-width:1040px;table-layout:fixed}
+#options-market-study table.diff tr>:first-child{width:130px;position:sticky;left:0;background:var(--card);color:var(--ink);padding-left:12px}
+#options-market-study table.diff td, #options-market-study table.diff th{padding-right:12px}
+#options-market-study table.chain{text-align:center;font-variant-numeric:tabular-nums}
+#options-market-study table.chain th, #options-market-study table.chain td{text-align:center;padding:4px 6px}
+#options-market-study table.chain button{width:100%}
+#options-market-study .res{display:grid;grid-template-columns:150px minmax(0,1fr) 90px;gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--line);font-size:14px}
+#options-market-study .res b{text-align:right;font-variant-numeric:tabular-nums}
+#options-market-study .res small{grid-column:2/4;color:var(--sub);margin-top:-6px}
+#options-market-study .track{position:relative;height:16px}
+#options-market-study .track:before{content:"";position:absolute;left:50%;top:-4px;bottom:-4px;border-left:1px solid var(--sub)}
+#options-market-study .track i{position:absolute;top:1px;height:14px}
+#options-market-study .track i.p{left:50%;background:var(--pos);border-radius:0 4px 4px 0}
+#options-market-study .track i.m{right:50%;background:var(--neg);border-radius:4px 0 0 4px}
+#options-market-study .flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:14px;margin:8px 0}
+#options-market-study .flow span{border:1px solid var(--line);border-radius:8px;padding:4px 10px}
+#options-market-study svg{width:100%;height:auto;display:block}
+#options-market-study svg text{fill:var(--sub);font-size:12px}
+#options-market-study .tag{display:inline-block;font-size:12px;border:1px solid var(--sub);color:var(--sub);border-radius:4px;padding:0 4px}
+#options-market-study ol.src{font-size:14px;padding-left:22px}
+#options-market-study ol.src li{overflow-wrap:anywhere}
+#options-market-study sup a{text-decoration:none}
+@media (max-width:560px){
+  #options-market-study .res{grid-template-columns:96px minmax(0,1fr) 78px}
+}
+#options-market-study .scroll .table-wrap{overflow:visible;margin:0}
+#options-market-study .card table{display:table;margin:0}

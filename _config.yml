@@ -18,6 +18,7 @@ skip_render:
   - arbitrage/*.html
   - arbitrage/assets/**
   - assets/quant-demo/**
+  - assets/options-research/*.html
 new_post_name: :title.md
 default_layout: post
 external_link:
