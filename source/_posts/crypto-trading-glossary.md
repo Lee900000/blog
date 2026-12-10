@@ -15,24 +15,20 @@ permalink: archives/5596f036.html
 listed: false
 ---
 
+<span id="crypto-glossary"></span>
+
+<details class="dictionary-fallback">
+<summary>浏览完整词典原文</summary>
+
 第一次打开交易所，看到的可能是 U、C2C、Maker、标记价格、维持保证金率……每个词单独看似乎都不难，放到一次交易里就容易混在一起。
 
 这篇词典从买币、转账讲起，再走到下单、合约、资金费率与强平。它参考了[币算的入门术语页面](https://ngneo.com/learn/glossary)，并结合我整理的交易专业词典补充中英文名称、交易所字段和容易弄错的细节。数字示例仅用于解释，不代表实时行情或交易建议。不同交易所、产品和账户模式的规则可能不同，实际操作以前台说明及官方规则为准。
-
-<div class="crypto-glossary-search"><label for="crypto-term-search">搜索本篇术语</label><input id="crypto-term-search" type="search" placeholder="输入中文或英文，在弹窗中查看结果"><p id="crypto-term-status" aria-live="polite">搜索结果只展示匹配的术语、解释和动画。</p></div>
-
-<div id="glossary-starter"></div>
-<div id="glossary-index"></div>
-
-**按主题浏览：** [基础与账户](#基础与账户) · [链上与钱包](#链上与钱包) · [现货与订单](#现货与订单) · [合约与仓位](#合约与仓位) · [价格与盈亏](#价格与盈亏) · [保证金与强平](#保证金与强平) · [费用与资金费率](#费用与资金费率) · [策略与市场](#策略与市场) · [交易所字段](#交易所字段) · [完整专业词典 · 610 条记录](#专业术语与交易所字段)
 
 ## 先看懂一笔交易
 
 
 
 现货买到的是资产；合约获得的是合约价格变化带来的盈亏敞口。合约可以使用杠杆，需要持续关注保证金与强平风险。两个市场都可能亏损。
-
-<span id="crypto-glossary"></span>
 
 ## 基础与账户
 
@@ -229,11 +225,15 @@ K 线短时间出现明显偏离周边价格的长影线。原因可能涉及流
 
 ### 永续合约（Perpetual / Swap）
 
-没有固定到期日的合约，通常通过资金费率等机制帮助合约价格贴近参考市场。没有到期日不等于可以无条件一直持有：仓位仍可能被平仓或强平。
+没有固定到期日的合约，通常通过资金费率等机制帮助合约价格贴近参考市场。仓位可由交易者平仓，也可能因保证金不足被强平。
+
+- [OKX · 永续合约及资金费率](https://www.okx.com/en-gb/help/how-do-i-trade-perpetual-futures-on-okx)
 
 ### 交割合约（Delivery Futures）
 
-有约定到期日的合约，到期时按平台规则结算。不同产品可能采用现金或其他形式结算，应查看具体合约说明。
+在加密资产交易所，通常指有固定到期日的期货合约。持有到期时按产品规则结算。结算价格、结算货币和最终交割方式由合约规格规定。
+
+- [OKX · 到期期货产品规则](https://www.okx.com/en-gb/help/expiry-futures)
 
 ### U 本位 / 币本位
 
@@ -445,6 +445,270 @@ K 线短时间出现明显偏离周边价格的长影线。原因可能涉及流
 ### 现货 ETF
 
 在交易所交易、按产品文件持有或跟踪相关现货资产的基金产品。它与直接持币在托管、费用、交易时间和投资者权利上不同，具体结构和可购买范围依产品与地区而定。
+
+## 传统金融与差价合约
+
+### 传统金融（TradFi）
+
+传统金融产品与市场的统称，例如股票、外汇、商品、指数及相关衍生品。平台上标着 TradFi 的黄金交易对，仍要看产品规则才能知道它是 CFD、永续合约还是其他产品。
+
+### 差价合约（CFD / Contract for Difference）
+
+以标的价格变化结算差额的衍生品。做多黄金 CFD 得到黄金价格的敞口，持仓本身没有实物黄金的所有权。买卖价差、隔夜费用和交易时段都要按合约规则核对。
+
+- [Bitunix CFD 交易规则](https://www.bitunix.com/hub/helpcenter/article/contract-for-difference-cfd-rules-explanation?id=265)
+
+### 现股、代币化股票与托管（Stock / Tokenized Stock / Custody）
+
+股票现货（现股）通常代表公司权益，可能由经纪商或托管机构代为持有。代币化股票的持有人拥有什么权利、谁保管底层资产、能否赎回，要看发行条款。CFD 持仓提供价格敞口，股息调整也按合同处理。
+
+### 场外交易（OTC / Over the Counter）
+
+交易通过经纪商、交易商或双方约定进行，与在交易所公开订单簿集中撮合的方式不同。零售 CFD 的成交可能依赖平台或流动性提供方报价，报价来源与成交规则要分别看。
+
+- [BIS · 场外外汇市场调查（即期、远期与掉期）](https://www.bis.org/statistics/rpfx25_fx.pdf)
+- [FCA · 零售 CFD 报价、费用与利益冲突](https://www.fca.org.uk/publications/good-and-poor-practice/contracts-difference-firms)
+
+### 交易时段、休市与跳空（Trading Session / Market Closure / Gap）
+
+标的休市期间，外部消息仍可能影响价格，复市时报价会跳过中间价位。普通止损触发后的成交价取决于可用报价，触发价附近可能没有足够深度。
+
+- [Bitunix CFD 交易规则](https://www.bitunix.com/hub/helpcenter/article/contract-for-difference-cfd-rules-explanation?id=265)
+
+### 买卖报价与点差（Bid / Ask / Spread）
+
+Bid 是买方愿意买入的报价，交易者按该报价卖出。Ask 是卖方愿意卖出的报价，交易者按该报价买入。若 Bid 为 99.9、Ask 为 100.1，点差为 0.2。若价格不变且立即买入再卖出，每单位先承担 0.2 的价差，手续费另计。
+
+### 盘口与中间价（Order Book / Mid Price）
+
+盘口显示当前各个价位上待成交的买单、卖单及其数量。最高买价为 99.9、最低卖价为 100.1 时，中间价是两者的平均值 100。它适合观察当时报价。实际成交还取决于方向、下单数量和各档可用数量。
+
+### 冲击价（Impact Price）
+
+给定一笔指定规模的订单，沿盘口逐档模拟成交，再按成交数量求平均。比如模拟市价买入 3 个单位，先以 100 买到 1 个，再以 101 买到 2 个，冲击买价约为 100.67。冲击卖价用买单一侧的深度计算。平台采用的模拟订单规模要查各自规则。
+
+### USDx · CFD 账户结算单位
+
+Bitunix 用 USDx 统一显示和结算 CFD 账户的交易金额。例子中看到 100 USDx，先按 CFD 账户账面金额理解。划转支持哪些币种、如何换算，以平台的划转确认页和账户规则为准。
+
+[Bitunix CFD App 操作说明](https://www.bitunix.com/hub/helpcenter/article/how-to-complete-a-cfd-trade-on-bitunix-app?id=264)
+
+- [Bitunix CFD 交易规则](https://www.bitunix.com/hub/helpcenter/article/contract-for-difference-cfd-rules-explanation?id=265)
+
+### 隔夜费与三倍隔夜费（Swap / Triple Swap）
+
+CFD 持仓跨过平台规定的结算时点时，账户可能发生隔夜融资费用或入账。部分品种在指定日期一次计入多天费用，具体日期、方向和费率按产品查看。永续合约资金费率另有结算机制。
+
+- [Bitunix CFD 交易规则](https://www.bitunix.com/hub/helpcenter/article/contract-for-difference-cfd-rules-explanation?id=265)
+
+### 股息调整与预扣税（Dividend Adjustment / Withholding Tax）
+
+股票或指数 CFD 可能在除息等情况下按规则调整持仓现金，多头可能入账，空头可能扣款。是否扣税、扣多少及其适用范围，以产品条款和结算明细为准。
+
+- [Bitunix CFD 交易规则](https://www.bitunix.com/hub/helpcenter/article/contract-for-difference-cfd-rules-explanation?id=265)
+
+### 保证金水平与追加保证金通知（Margin Level / Margin Call）
+
+账户净值（Equity）把持仓浮动盈亏算进账户余额。余额 800、浮亏 200，净值就是 600。已用保证金（Used Margin）是持仓占用的保证金。Bitunix CFD 使用净值 ÷ 已用保证金计算保证金水平（也称风险度），已用保证金 400 时，水平为 150%。Margin Call 是提示补充保证金或减少持仓的预警，强制平仓按另设的触发规则执行。
+
+- [Bitunix CFD 服务协议](https://www.bitunix.com/hub/helpcenter/article/cfd-service-agreement?id=256)
+
+### 强制平仓线（Stop Out Level）
+
+账户风险指标触及平台所设门槛时，平台可能开始关闭部分或全部仓位。区分触发指标、平仓顺序和实际成交价。快速跳空时，最后一项可能偏离触发时的报价。
+
+- [Bitunix CFD 服务协议](https://www.bitunix.com/hub/helpcenter/article/cfd-service-agreement?id=256)
+
+### 负余额保护（Negative Balance Protection）
+
+针对适用账户在极端行情下平仓后出现负余额的处理安排。核对适用地区、产品和账户、例外条件与处理时点，才能判断亏损后的余额如何结算。
+
+- [Bitunix CFD 服务协议](https://www.bitunix.com/hub/helpcenter/article/cfd-service-agreement?id=256)
+
+### 基点（bp / Basis Point）
+
+1 bp 等于 0.01 个百分点。保证金率从 2.00% 变成 2.25% 就是上升 25 bp。点差以价格差表示时，要先确定基准价格，再换算成 bp。
+
+### 指数成分、权重与异常值处理（Index Constituents / Weights / Outliers）
+
+成分是指数取用的市场或价格源，权重决定各来源对指数的影响。限幅与剔除用于控制异常报价的影响。看规则时还要确认停更、缺数据时如何回退。
+
+### 循环引用（Circular Reference）
+
+也叫循环参考。如果标记价格依赖指数，而指数又使用同一份合约报价，两者就可能形成相互反馈。判断是否存在这个问题，需要追踪数据源、权重和异常回退规则。
+
+### 指数加权移动平均（EWMA / Exponentially Weighted Moving Average）
+
+给近期数据更高权重，历史数据的权重按指数衰减。以平滑价差为例，调高近期数据的权重会让结果更快响应新报价。
+
+### 流动性提供商与交易对手（Liquidity Provider / Counterparty）
+
+流动性提供商（也叫流动性供应商）提供报价或可成交数量，交易对手是合同另一方。平台、报价来源和交易对手可能由不同主体承担，具体看服务协议与订单执行说明。
+
+- [Bitunix CFD 服务协议](https://www.bitunix.com/hub/helpcenter/article/cfd-service-agreement?id=256)
+
+### 做市商（Market Maker）
+
+做市商通过挂出买卖报价提供流动性。例如同时挂 99.9 的买单和 100.1 的卖单，为其他交易者提供成交机会。报价和数量可能随库存及行情改变，看到有做市商也要以当时可成交的深度为准。
+
+### 订单簿撮合（Order Book Matching）
+
+撮合系统把可成交的买卖订单配对，并按市场规则决定先成交哪笔、成交多少。同一价位上有多笔订单时，采用价格优先、时间优先的市场会先处理更早到达的订单。场外报价交易采用自身的报价与执行流程。
+
+### 直通式处理与 A-book / B-book（STP / Straight-Through Processing）
+
+STP 描述订单自动向后续系统传递的处理方式。A-book 和 B-book 是行业中对风险如何外部转移或内部承接的称呼。要判断实际路径，需要看订单执行和利益冲突披露。撮合接口里也常见 STP，它指 Self-Trade Prevention，也就是自成交保护。
+
+- [FCA · CFD 服务商的利益冲突与定价责任](https://www.fca.org.uk/publications/good-and-poor-practice/contracts-difference-firms)
+- [OKX API · 自成交保护的三种模式](https://www.okx.com/docs-v5/trick_en/)
+
+### 展期与换月（Rollover）
+
+换月（繁体「換月」）是把敞口或参考价格从即将到期的合约切换到较远到期月份。以原油期货为例，交易者可以平掉近月合约、同时开远月合约，继续持有原油价格敞口。
+
+有些跟踪期货的 CFD 由平台切换参考合约。例如某一刻近月报价为 75 美元、远月为 76 美元，切换前后相差 1 美元，比较的是两个不同到期月份的报价。持仓是否结转、是否有现金调整、费用如何列账，都要查平台的品种规则。隔夜费则按平台的持仓结算时点计算。
+
+- [CME · 期货到期与换月](https://www.cmegroup.com/education/courses/introduction-to-futures/understanding-futures-expiration-contract-roll)
+- [IG · 商品 CFD 到期与展期规则实例](https://www.ig.com/en/help-and-support/articles/691957-what-are-ig-s-commodities-cfd-product-details)
+
+### MT5（MetaTrader 5）
+
+MT5 是 MetaQuotes 开发的交易终端，用来查看报价和图表、下单和平仓。登录时要选对应的经纪商服务器，可交易的品种、杠杆和费用由经纪商配置。比如在 MT5 看到 XAUUSD，仍要查看合约规格，才能知道每手大小、交易时段和隔夜费。
+
+- [MetaTrader 5 官方说明 · 交易基本原理](https://www.metatrader5.com/en/terminal/help/trading/general_concept)
+- [MetaTrader 5 · 在市场观察中打开品种规格](https://www.metatrader5.com/en/terminal/help/trading/market_watch)
+
+### 期货（Futures）
+
+交易所期货是按标准化规格交易的合约，约定在未来某个日期按规则结算或交割。看一张期货合约时，先查标的、合约规模、最小价格变动、最后交易时间和结算方式。
+
+- [CME · 期货到期与换月](https://www.cmegroup.com/education/courses/introduction-to-futures/understanding-futures-expiration-contract-roll)
+
+### 最后交易日（Last Trading Day）
+
+某个合约月份允许交易的最后一天。合约可以在这一天的指定时刻停止交易。打算主动平仓或换月时，要查交易所规定的截止时间和时区，再核对结算或交割日程。
+
+- [ICE · 布伦特原油期货的交易终止与交割规格](https://www.ice.com/products/219/Brent-Crude-Oil-Futures)
+
+### 现金结算与实物交割（Cash Settlement / Physical Delivery）
+
+现金结算按合约规定的最终结算价计算应收应付。实物交割要求按合约规格交付或接收规定的标的，例如符合规格的商品。结算用什么货币、在哪一天完成，要看交易所公布的合约条款。
+
+- [CME · 期货到期后的结算与交割](https://www.cmegroup.com/education/courses/introduction-to-futures/understanding-futures-expiration-contract-roll)
+
+### 每日盯市（Daily Mark-to-Market）
+
+期货清算按当日结算价计算持仓当日盈亏，并按清算规则收付。比如昨天结算价为 100、今天为 102，隔夜多头当天每单位产生 2 的结算盈余，再乘合约乘数和持仓张数。
+
+- [CME · 每日期货结算价与盯市](https://www.cmegroup.com/education/courses/introduction-to-futures/mark-to-market)
+
+### 权利金（Option Premium）
+
+买方为取得期权权利而支付的价格，也是卖方取得的期权对价。若报价是每单位 2、每张代表 100 单位，则一张合约的权利金为 200，手续费另计。
+
+- [CME · 期权价格、行权价与合约规格](https://www.cmegroup.com/education/courses/introduction-to-options/understanding-option-contract-details)
+
+### 行权与指派（Exercise / Assignment）
+
+行权是期权买方按条款使用自己的权利。指派是空头被分配履行对应义务。期货期权行权后可能生成期货仓位，具体取决于产品的结算规则。
+
+- [CME · 期货期权行权、指派与结算](https://www.cmegroup.com/education/whitepapers/fundamentals-of-options-on-futures)
+
+### 美式与欧式期权（American / European Style）
+
+美式期权可在到期前及到期日规定的时段行权，欧式期权仅能在约定到期时行权。这两个名称描述行权时机，实际截止时间与自动行权规则由产品条款规定。
+
+- [CME · 期权的行权方式](https://www.cmegroup.com/education/courses/introduction-to-options/understanding-option-contract-details)
+
+### 价内、平值与价外（ITM / ATM / OTM）
+
+标的价格高于行权价时，看涨期权处于价内，看跌期权处于价外。标的价格低于行权价时则相反。两者相等时为平值。价内描述内在价值，净盈亏还要计算权利金和费用。
+
+- [CME · 期权价内、平值和价外](https://www.cmegroup.com/education/courses/introduction-to-options/understanding-option-contract-details)
+
+### 隐含波动率（Implied Volatility）
+
+把市场期权价格和其他已知输入代入定价模型后反推出的波动率。它反映该报价所隐含的波动水平，同一个标的在不同行权价和到期月份可以得到不同数值。
+
+- [CME · 隐含波动率与期权风险数据](https://www.cmegroup.com/market-data/greeks-and-implied-volatility-data.html)
+
+### 期权希腊字母（Option Greeks）
+
+衡量期权价格对某个输入变化的敏感度。Delta 看标的价格，Gamma 看 Delta 随标的价格变化有多快，Vega 看隐含波动率，Theta 看时间流逝。查看数值时要确认模型和报价单位。
+
+- [CME · 希腊字母与隐含波动率](https://www.cmegroup.com/market-data/greeks-and-implied-volatility-data.html)
+
+### 外汇现货（FX Spot）
+
+双方以约定汇率交换两种货币，按该货币对的即期惯例交收，常见为成交后两个营业日。零售平台标注「现货外汇」时，可以查看协议确认产品是可交收现货还是滚动外汇等衍生品。
+
+- [BIS · 即期外汇和交收风险](https://www.bis.org/committees/bcbs/basel-consolidated-guidelines/module/rma/20)
+- [FCA · CFD 与滚动现货外汇的监管范围](https://www.fca.org.uk/firms/contract-for-differences)
+
+### 外汇远期（FX Forward）
+
+双方今天约定汇率和金额，在未来日期交换两种货币或按条款进行差额结算。比如企业三个月后要付美元，可以事先约定用多少本币换取这笔美元。
+
+- [BIS · 外汇现货、远期与掉期的市场结构](https://www.bis.org/publications/aer-2025/financial-conditions-changing-global-financial-system)
+
+### 外汇掉期（FX Swap）
+
+同一笔交易约定两次方向相反的货币交换，一次在较近日期交收，另一次在较远日期反向交收。例如今天卖出美元买入欧元，同时约定一个月后卖回欧元、买回美元。MT5 品种里显示的 Swap 通常指持仓过夜的掉期费用或入账。
+
+- [BIS · 外汇掉期的定义](https://data.bis.org/help/glossary?item=FX+swaps)
+- [MetaTrader 5 · 品种规格与 Swap 字段](https://www.metatrader5.com/en/terminal/help/trading/market_watch)
+
+### 外汇货币对（Currency Pair）
+
+货币对表示两种货币的相对价格。EUR/USD 的 EUR 是基础货币，USD 是报价货币。报价 1.0850 表示一欧元对应 1.0850 美元，实盘买卖分别查看 Ask 和 Bid。
+
+- [IG · 外汇报价与点数](https://bts.ig.com/uk/forex/fx-need-to-knows/pips-in-forex)
+
+### 外汇点与点值（Pip / Pip Value）
+
+Pip 是常用的汇率变动单位。EUR/USD 从 1.0850 到 1.0851 是 1 pip，很多日元货币对的 1 pip 为 0.01。10,000 欧元的 EUR/USD 仓位每变动 1 pip 对应 1 美元，换算到账户币种还要用相应汇率。
+
+- [IG · Pip 的定义和点值计算](https://bts.ig.com/uk/forex/fx-need-to-knows/pips-in-forex)
+
+### 外汇 CFD（FX CFD）
+
+以货币对报价为参考、按开平仓价差结算的差价合约。例如做多 EUR/USD CFD 会获得欧元相对美元上涨的敞口，实际盈亏还受点差、隔夜费和合约规格影响。
+
+- [FCA · CFD 产品与零售投资者规则](https://www.fca.org.uk/firms/contract-for-differences)
+
+### 交易手数（Lot Size）
+
+手数是平台接受的交易数量单位，一手对应多少标的要看品种规格。很多外汇产品的一标准手代表 100,000 单位基础货币，实际下单前要核对每手合约大小、最小手数和手数步长。
+
+- [MetaTrader 5 · 品种合约大小、最小交易量及交易量步长](https://www.metatrader5.com/en/terminal/help/trading/market_watch)
+
+### 预言机（Oracle）
+
+预言机把价格等外部数据提供给链上应用使用。比如永续协议可以用预言机价格作为某个参考价的输入。阅读产品规则时，留意价格来自哪些市场、多久更新，以及行情停更或标的休市时怎么处理。
+
+- [Pyth · 行情源说明](https://www.pyth.network/products/data-feeds)
+
+### 行情数据商（dxFeed / Kaiko / Massive / Databento）
+
+这些名字出现在行情来源或技术集成清单中，供应商可能提供逐笔成交、盘口、历史行情或参考数据。接入前要确认数据来自哪个市场、是否实时、能否向用户再分发，以及该数据在系统里只供展示还是参与定价。
+
+### Hyperliquid（链上交易平台）
+
+Hyperliquid 是支持链上订单簿交易的平台。调研时可以用它对照链上永续的订单撮合与定价方式，逐个市场核对指数、预言机价格、资金费率和交易规则。
+
+- [Hyperliquid · 订单簿](https://hyperliquid.gitbook.io/hyperliquid-docs/hypercore/order-book)
+
+### Ondo（代币化资产）
+
+Ondo 提供将传统金融资产相关权益带到链上的产品。看到某个代币标着股票或 ETF 名称时，应按该代币的发行条款确认它跟踪什么、持有人享有什么权利、哪些用户能够申购或赎回。
+
+- [Ondo Stocks · 产品说明](https://ondo.finance/ondo-stocks)
+
+### ICE（Intercontinental Exchange）
+
+ICE 是运营交易所及提供数据服务的集团。研究布伦特原油时，ICE 的 Brent Crude Futures 是可核对的期货合约来源。从规格页能查到合约月份、交易时间和到期安排，并据此理解报价跟踪哪个月份。
+
+- [ICE · Brent Crude Futures 合约规格](https://www.ice.com/products/219/Brent-Crude-Oil-Futures)
 
 ## 交易所字段
 
@@ -989,87 +1253,8 @@ uniAvailableForOrder = accountEquity − ∑( assetCrossInitialMargin × askRate
 - [OKX API 文档](https://my.okx.com/docs-v5/)——产品、账户、持仓和订单字段。
 - [Ethereum.org：安全与防诈骗](https://ethereum.org/security/)——钱包密钥和常见安全风险。
 
-<style>
-.glossary-search-dialog{position:fixed;inset:20dvh auto auto 50%;transform:translateX(-50%);margin:0;box-sizing:border-box;width:min(900px,94vw);max-width:94vw;max-height:75dvh;border:1px solid #d5d0c4;border-radius:14px;padding:20px 26px;background:#eeece5;color:#383a34;overflow:auto;overscroll-behavior:contain;box-shadow:0 24px 90px #0006}.glossary-search-dialog::backdrop{background:#0009;backdrop-filter:blur(3px)}.glossary-dialog-header{position:sticky;top:-20px;z-index:2;display:flex;gap:12px;align-items:center;background:#eeece5;padding:12px 0;border-bottom:1px solid #d5d0c4}.glossary-dialog-header input{min-width:0;flex:1;padding:11px 12px;border:1px solid #b6b2a7;border-radius:8px;background:#faf9f5;color:#292b27;font-size:16px}.glossary-dialog-header button{flex:none;padding:10px;border:0;border-radius:7px;background:#e1dcd1;color:#383a34;cursor:pointer}.glossary-search-result{margin-bottom:24px}.glossary-search-dialog>p{font-size:14px;color:#706c61}.glossary-search-dialog .gm-expand>summary{cursor:pointer}body:has(.glossary-search-dialog[open]){overflow:hidden}@media(max-width:520px){.glossary-search-dialog{padding:12px 16px}.glossary-dialog-header{top:-12px}}
-.professional-dictionary{margin:20px 0;border:1px solid #d5d0c4;border-radius:10px;padding:14px 18px}.professional-dictionary>summary{cursor:pointer;font-size:14px;font-weight:600;color:#b43f00}.professional-dictionary h4{margin-top:28px;color:#615e55}.professional-record{margin:16px 0;padding:0 0 12px;border-bottom:1px solid #d9d5ca}.professional-record dl{display:grid;grid-template-columns:minmax(95px,150px) minmax(0,1fr);gap:6px 16px;margin:10px 0;font-size:13px;line-height:1.7}.professional-record dt{font-weight:600;color:#706c61}.professional-record dd{margin:0;min-width:0;overflow-wrap:anywhere}.professional-record dd p{margin:0!important}.professional-record code{white-space:normal;overflow-wrap:anywhere}@media(max-width:520px){.professional-record dl{grid-template-columns:1fr;gap:3px}.professional-record dd{margin-bottom:8px}.professional-dictionary{padding:12px}}
-.glossary-search-dialog:not([open]){display:none!important}.glossary-search-dialog[open]{display:block}
-#post:has(#crypto-term-search){--font-color:#383a34;--text-highlight-color:#20231e;--hr-border:#d6d1c6;background:#eeece5;color:#383a34;width:100%;max-width:1440px;margin:0 auto;padding:clamp(20px,3vw,40px);font-weight:400;box-shadow:none;border-radius:12px}
-.layout:has(#crypto-term-search){max-width:1520px;width:calc(100% - 32px)}.layout:has(#crypto-term-search) #aside-content{display:none}
-#article-container:has(#crypto-term-search){font-size:15px;line-height:1.85;font-weight:400}#article-container:has(#crypto-term-search) h2{color:#20231e;font-size:25px;font-weight:700;margin:2.3rem 0 1rem}#article-container:has(#crypto-term-search) h3{color:#20231e;font-size:19px;font-weight:600;margin:1.6rem 0 .5rem;padding-top:1.2rem;border-color:#d9d5ca}#article-container:has(#crypto-term-search) p{margin:.5rem 0 1rem}
-#article-container:has(#crypto-term-search) .gm-expand>summary{color:#b43f00;font-size:12px;font-weight:600;padding:8px 0}#article-container:has(#crypto-term-search) .gm-expand{margin:8px 0 18px}#article-container:has(#crypto-term-search) .gm{margin:8px 0 0;max-width:440px;font-weight:400}#article-container:has(#crypto-term-search) .gm-caption{padding-top:8px}#article-container:has(#crypto-term-search) .gm-stage{min-height:150px}
-.crypto-glossary-search{padding:1rem 1.2rem;margin:1.5rem 0;border:1px solid #80b8bd;border-radius:12px;background:rgba(77,160,166,.08)}
-.crypto-glossary-search label{display:block;font-weight:700;margin-bottom:.5rem}.crypto-glossary-search input{box-sizing:border-box;width:100%;padding:.7rem;border:1px solid #94a3a8;border-radius:8px;background:var(--card-bg,#fff);color:var(--font-color,#333)}.crypto-glossary-search p{font-size:.85em;margin:.5rem 0 0}#article-container [hidden]{display:none!important}
-#article-container{min-width:0;overflow-wrap:anywhere}#article-container img{max-width:100%;height:auto}#article-container pre,#article-container .table-wrap{max-width:100%;overflow-x:auto}#article-container h3{padding-top:1.2rem;border-top:1px solid rgba(140,150,150,.25)}
-.glossary-starter-title{font-size:13px;font-weight:600;margin:1.3rem 0 .2rem;letter-spacing:.06em;color:#706c61}.glossary-starter-desc{font-size:13px;line-height:1.6;color:#777267;margin-bottom:.6rem}.glossary-starter-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px;row-gap:0}.glossary-starter-card{display:grid;grid-template-columns:26px minmax(0,1fr) auto;column-gap:8px;row-gap:1px;padding:10px 0;border-bottom:1px solid #d9d5ca;color:inherit!important;text-decoration:none!important;border-radius:0}.glossary-starter-card:hover .glossary-starter-name{color:#b43f00}.glossary-starter-number{grid-column:1;grid-row:1 / 3;color:#777267;font:12px/1.7 ui-monospace,monospace}.glossary-starter-name{grid-column:2;grid-row:1;font-size:14px;font-weight:600;line-height:1.5;margin:0}.glossary-starter-copy{grid-column:2 / 4;grid-row:2;font-size:12px;line-height:1.55;color:#777267}.glossary-starter-badge{grid-column:3;grid-row:1;font-size:10px;color:#b43f00;white-space:nowrap;align-self:center}.glossary-index{margin:1.2rem 0;padding:18px 22px;border:1px solid #d9d5ca;border-radius:12px;background:#f6f5f1}.glossary-index-row{display:block;margin:0 0 12px}.glossary-index-row:last-child{margin-bottom:0}.glossary-index-label{display:block;font-size:10px;font-weight:400;line-height:1.5;color:#777267;margin-bottom:5px}.glossary-index-links{display:flex;flex-wrap:wrap;gap:6px}.glossary-index-links a{font-size:10px;font-weight:400;line-height:1.45;border:1px solid #ccc6ba;border-radius:99px;padding:5px 9px;color:#615e55!important;text-decoration:none!important;white-space:nowrap}.glossary-index-links a:hover{border-color:#e76731;color:#b43f00!important}@media(max-width:620px){.glossary-starter-grid{grid-template-columns:1fr}.glossary-index{padding:14px}.glossary-index-links{gap:5px}.glossary-index-links a{font-size:10px;padding:4px 8px}.layout:has(#crypto-term-search){width:calc(100% - 16px)}}
-</style>
-<script>
-function initCryptoGlossary() {
-  var input = document.getElementById('crypto-term-search');
-  var marker = document.getElementById('crypto-glossary');
-  var root = marker && marker.closest('#article-container');
-  var status = document.getElementById('crypto-term-status');
-  if (!input || !root || !status || input.dataset.ready) return;
-  input.dataset.ready = 'true';
-  var headings = Array.from(root.querySelectorAll('h3'));
-  function shortTerm(text) {
-    var value = text.replace(/（[^）]*）|[(][^)]*[)]/g, '').replace(/^网络与代币标准[：:]/, '').trim();
-    var aliases = {
-      '数字货币 / 加密资产':'加密资产','以太坊与以太币':'以太坊','USDT / U':'USDT','C2C / P2P':'C2C / P2P','KYC / 身份认证':'KYC','双重验证':'2FA','储备金证明':'储备证明',
-      '区块链 / 公链':'公链','ERC-20 / TRC-20 / BEP-20':'转账网络','Memo / Tag / 备注标签':'Memo / Tag','交易哈希':'TxID','确认数':'确认数','Gas / 网络手续费':'Gas','托管钱包 / 自托管钱包':'钱包托管','私钥 / 助记词':'密钥备份','智能合约与授权':'授权',
-      '交易对、基础资产、计价资产':'交易对','订单簿与深度':'订单深度','买一 / 卖一与价差':'买卖价差','成交均价与部分成交':'成交均价','撤单 / 撤单失败':'撤单','GTC / IOC / FOK / Post Only':'有效方式','触发价、触发类型与委托价':'触发条件',
-      '衍生品 / 合约':'合约','持仓、持仓方向与持仓数量':'持仓','单向持仓 / 双向持仓':'持仓模式','合约面值 / 合约乘数':'面值与乘数','开仓均价 / 持仓均价':'持仓均价','未实现盈亏 / 已实现盈亏':'持仓盈亏','盈亏示例：线性合约多头':'盈亏算例','强平价格 / 预估强平价':'强平价','风险限额 / 杠杆分层':'风险档位','比特币市值占比':'BTC 占比','恐惧与贪婪指数':'情绪指数','历史最高价':'ATH','山寨币 / 平台代币':'山寨币'
-    };
-    return aliases[value] || value;
-  }
-  var starters = [['USDT / U','认识交易中常见的美元稳定币'],['C2C / P2P','了解用户之间怎样买卖资产'],['区块链 / 公链','转账前确认币种、网络与地址'],['地址投毒','识别交易记录里的相似地址'],['挂单 / 吃单','看懂订单怎样进入市场'],['杠杆（Leverage）','理解仓位与保证金之间的关系'],['强平 / 爆仓','看看风险条件触发后的处置'],['资金费率（Funding','理解永续合约的多空资金交换'],['定投（DCA）','认识分时间投入的方式'],['网格交易','了解价格区间内的策略']];
-  var starterRoot = document.getElementById('glossary-starter');
-  var title = document.createElement('div'); title.className = 'glossary-starter-title'; title.textContent = '常用术语快速入口'; starterRoot.appendChild(title);
-  var intro = document.createElement('p'); intro.className = 'glossary-starter-desc'; intro.textContent = '从最常见的概念开始，点击卡片跳到对应解释。'; starterRoot.appendChild(intro);
-  var grid = document.createElement('div'); grid.className = 'glossary-starter-grid'; starterRoot.appendChild(grid);
-  starters.forEach(function (entry, index) { var heading = headings.find(function (h) { return h.textContent.includes(entry[0]); }); if (!heading) return; var card = document.createElement('a'); card.className = 'glossary-starter-card'; card.href = '#' + encodeURIComponent(heading.id); var number = document.createElement('div'); number.className = 'glossary-starter-number'; number.textContent = String(index + 1).padStart(2, '0'); var name = document.createElement('div'); name.className = 'glossary-starter-name'; name.textContent = shortTerm(heading.textContent); var copy = document.createElement('div'); copy.className = 'glossary-starter-copy'; copy.textContent = entry[1]; var badge = document.createElement("span"); badge.className = "glossary-starter-badge"; badge.textContent = "▶ 动画"; card.append(number, name, copy, badge); card.addEventListener('click', function () { if (input.value) { input.value = ''; input.dispatchEvent(new Event('input')); } }); grid.appendChild(card); });
-  var indexRoot = document.getElementById('glossary-index'); indexRoot.className = 'glossary-index'; var currentRow;
-  Array.from(root.children).forEach(function (node) { if (node.tagName === 'H2') { currentRow = null; if (node.compareDocumentPosition(marker) & Node.DOCUMENT_POSITION_PRECEDING) { currentRow = document.createElement('div'); currentRow.className = 'glossary-index-row'; var label = document.createElement('span'); label.className = 'glossary-index-label'; label.textContent = node.textContent.trim(); var links = document.createElement('div'); links.className = 'glossary-index-links'; currentRow.append(label, links); indexRoot.appendChild(currentRow); } } else if (node.tagName === 'H3' && currentRow) { var a = document.createElement('a'); a.href = '#' + encodeURIComponent(node.id); a.textContent = shortTerm(node.textContent); a.title = node.textContent.trim(); a.addEventListener('click', function () { if (input.value) { input.value = ''; input.dispatchEvent(new Event('input')); } }); currentRow.lastElementChild.appendChild(a); } });
-  indexRoot.querySelectorAll('.glossary-index-row').forEach(function (row) { if (!row.querySelector('a')) row.remove(); });
-  var dialog = document.createElement('dialog');
-  dialog.className = 'glossary-search-dialog';
-  dialog.setAttribute('aria-label', '本篇术语搜索结果');
-  var header = document.createElement('div'); header.className = 'glossary-dialog-header';
-  var dialogInput = document.createElement('input'); dialogInput.type = 'search'; dialogInput.placeholder = '搜索中文或英文术语'; dialogInput.setAttribute('aria-label', '弹窗内搜索术语');
-  var close = document.createElement('button'); close.type = 'button'; close.textContent = '关闭 ×'; close.setAttribute('aria-label', '关闭术语搜索');
-  var count = document.createElement('p'); count.setAttribute('aria-live', 'polite');
-  var results = document.createElement('div'); results.className = 'glossary-dialog-results';
-  header.append(dialogInput, close); dialog.append(header, count, results); root.appendChild(dialog);
-  var moved = [];
-  function restore() { moved.forEach(function (entry) { entry.placeholder.replaceWith(entry.node); }); moved = []; }
-  function search() {
-    restore(); results.replaceChildren();
-    var query = dialogInput.value.trim().toLocaleLowerCase(), matches = 0;
-    if (query) headings.forEach(function (heading) {
-      var nodes = [heading], node = heading.nextElementSibling;
-      while (node && !/^H[234]$/.test(node.tagName) && node !== dialog && node.tagName !== 'SCRIPT' && node.tagName !== 'STYLE' && node.tagName !== 'LINK') { nodes.push(node); node = node.nextElementSibling; }
-      if (!nodes.some(function (part) { return part.textContent.toLocaleLowerCase().includes(query); })) return;
-      var section = document.createElement('section'); section.className = 'glossary-search-result' + (heading.closest('.professional-record') ? ' professional-record' : '');
-      nodes.forEach(function (part) { var placeholder = document.createComment('term-search-position'); part.replaceWith(placeholder); moved.push({node:part,placeholder:placeholder}); section.appendChild(part); });
-      results.appendChild(section); matches++;
-    });
-    count.textContent = query ? (matches ? '找到 ' + matches + ' 个相关术语' : '没有找到相关术语，请换个关键词。') : '输入关键词后，仅显示匹配内容。';
-  }
-  input.addEventListener('input', function () {
-    if (!input.value.trim()) return;
-    dialogInput.value = input.value;
-    search();
-    if (!dialog.open) dialog.showModal();
-    dialogInput.focus();
-  });
-  dialogInput.addEventListener('input', search);
-  close.addEventListener('click', function () { dialog.close(); });
-  dialog.addEventListener('click', function (event) { if (event.target === dialog) { var rect = dialog.getBoundingClientRect(); if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) dialog.close(); } });
-  dialog.addEventListener('close', function () { restore(); results.replaceChildren(); input.value = ''; dialogInput.value = ''; input.focus(); });
-}
-if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initCryptoGlossary);
-else initCryptoGlossary();
-document.addEventListener('pjax:complete', initCryptoGlossary);
-</script>
+</details>
+
 <link rel="stylesheet" href="/assets/crypto-glossary/concept-motion.css">
 <link rel="stylesheet" href="/assets/crypto-glossary/inline-motion.css">
 <style>
@@ -1077,15 +1262,15 @@ document.addEventListener('pjax:complete', initCryptoGlossary);
 #article-container .gm .gm-steps{padding-left:0;margin:0;list-style:none}#article-container .gm .gm-steps li{list-style:none}#article-container .gm svg{display:inline-block;margin:0;vertical-align:middle}#article-container .gm figcaption{color:var(--text-1)}
 #article-container .anim{--line:#dcd8ce;--line-2:#c8c3b6;--text-1:#22221e;--text-3:#6a665c;--surface:#f6f5f1;--surface-2:#fbfaf7;--accent:#f05a12;--series-2:#2a78d6;--up:#12894f;--down:#d42f25;--sans:system-ui,sans-serif;--mono:ui-monospace,monospace;box-sizing:border-box;width:100%}#article-container .anim svg{width:100%;height:auto;display:block;margin:0}#article-container .anim:focus-visible{outline:2px solid #f05a12;outline-offset:3px}
 </style>
-<script src="/assets/crypto-glossary/scene-captions.js"></script>
-<style>.crypto-glossary-search input{background:#faf9f5;color:#292b27}.crypto-glossary-search input::placeholder{color:#827c70;opacity:1}</style>
-<script src="/assets/crypto-glossary/concept-motion.js"></script>
+<script defer src="/assets/crypto-glossary/scene-captions.js"></script>
+<script defer src="/assets/crypto-glossary/concept-motion.js"></script>
 <link rel="stylesheet" href="/assets/crypto-glossary/directory-reader.css">
-<script src="/assets/crypto-glossary/concepts.js"></script>
-<script src="/assets/crypto-glossary/editorial.js"></script>
-<script src="/assets/crypto-glossary/beginner-trading.js"></script>
-<script src="/assets/crypto-glossary/beginner-fields.js"></script>
+<script defer src="/assets/crypto-glossary/concepts.js"></script>
+<script defer src="/assets/crypto-glossary/editorial.js"></script>
+<script defer src="/assets/crypto-glossary/beginner-trading.js"></script>
+<script defer src="/assets/crypto-glossary/beginner-fields.js"></script>
 <link rel="stylesheet" href="/assets/crypto-glossary/calculators.css">
-<script src="/assets/crypto-glossary/calculators.js"></script>
-<script src="/assets/crypto-glossary/copy-dedup.js"></script>
-<script src="/assets/crypto-glossary/directory-reader.js"></script>
+<script defer src="/assets/crypto-glossary/calculators.js"></script>
+<script defer src="/assets/crypto-glossary/copy-dedup.js"></script>
+<script defer src="/assets/crypto-glossary/markets.js"></script>
+<script defer src="/assets/crypto-glossary/directory-reader.js"></script>

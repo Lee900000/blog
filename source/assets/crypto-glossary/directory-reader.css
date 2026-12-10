@@ -1,15 +1,22 @@
 /* Template 02: directory + one original entry, using the blog's theme tokens. */
-body:has(.dictionary-reader) #page-header.post-bg{height:70px!important;background:var(--global-bg)!important}
-body:has(.dictionary-reader) #page-header #post-info{display:none}
-body:has(.dictionary-reader) #page-header:before{background:transparent}
-#post:has(.dictionary-reader){--font-color:inherit!important;--text-highlight-color:inherit!important;max-width:1440px;width:100%;background:var(--card-bg)!important;color:var(--font-color)!important;padding:30px!important}
-#post:has(.dictionary-reader)>.post-copyright,#post:has(.dictionary-reader)>.tag_share,#post:has(.dictionary-reader)>#pagination,#post:has(.dictionary-reader)>.relatedPosts,#post:has(.dictionary-reader)>#post-comment{display:none}
-#article-container:has(.dictionary-reader){color:var(--font-color);font-size:14px}
+body:has(#crypto-glossary) #page-header.post-bg{height:70px!important;background:var(--global-bg)!important}
+body:has(#crypto-glossary) #page-header #post-info{display:none}
+body:has(#crypto-glossary) #page-header:before{background:transparent}
+.layout:has(#crypto-glossary){max-width:1520px;width:calc(100% - 32px)}
+.layout:has(#crypto-glossary) #aside-content{display:none}
+#post:has(#crypto-glossary){--font-color:inherit!important;--text-highlight-color:inherit!important;max-width:1440px;width:100%;background:var(--card-bg)!important;color:var(--font-color)!important;padding:30px!important}
+#post:has(#crypto-glossary)>.post-copyright,#post:has(#crypto-glossary)>.tag_share,#post:has(#crypto-glossary)>#pagination,#post:has(#crypto-glossary)>.relatedPosts,#post:has(#crypto-glossary)>#post-comment{display:none}
+#article-container:has(#crypto-glossary){color:var(--font-color);font-size:14px}
 .dr-header{display:flex;justify-content:space-between;align-items:end;gap:30px;padding:12px 0 30px;border-bottom:1px solid var(--light-grey)}
 .dr-kicker{font:10px/1.6 ui-monospace,monospace;letter-spacing:.15em;color:var(--card-meta)}
 #article-container .dr-header h1{font-size:32px;font-weight:550;margin:10px 0;color:var(--font-color);line-height:1.4}
 #article-container .dr-header p{color:var(--card-meta);font-size:12px;margin:0}
 .dr-search{display:block;width:360px;max-width:100%}.dr-search>span{font-size:10px;display:block;color:var(--card-meta);margin-bottom:7px}.dr-search input{box-sizing:border-box;width:100%;border:1px solid var(--light-grey);border-radius:8px;background:var(--global-bg);color:var(--font-color);padding:12px 14px;outline:none;font-size:13px}.dr-search input:focus{border-color:#cc794e}
+.dr-markets{display:flex;flex-wrap:wrap;gap:8px;padding:16px 0;border-bottom:1px solid var(--light-grey)}
+.dr-markets button{flex:0 0 auto;border:1px solid var(--light-grey);border-radius:6px;background:transparent;color:var(--font-color);padding:6px 12px;min-height:36px;font-size:13px;cursor:pointer}
+.dr-markets button:hover{border-color:var(--font-color)}
+.dr-markets button[aria-pressed="true"]{border-color:#b97650;background:var(--global-bg);font-weight:700;box-shadow:inset 0 -2px #b97650}
+.dr-markets button:focus-visible{outline:2px solid #b97650;outline-offset:2px}
 .dr-workspace{display:grid;grid-template-columns:250px minmax(0,1fr);gap:42px;padding-top:26px}
 .dr-sidebar{min-width:0;position:sticky;top:80px;align-self:start;max-height:calc(100dvh - 105px);display:flex;flex-direction:column}
 .dr-category-label{font-size:10px;color:var(--card-meta)}.dr-category-label select{display:block;width:100%;margin-top:8px;padding:10px;border:1px solid var(--light-grey);border-radius:6px;background:var(--card-bg);color:var(--font-color);font-size:12px}
@@ -37,4 +44,4 @@ body:has(.dictionary-reader) #page-header:before{background:transparent}
 #article-container .dr-content .dr-example p{font-size:14px;margin:0;line-height:1.9}
 #article-container .dr-content .dr-source-status{font-size:12px;color:#b88260;border-left:2px solid #b88260;padding:8px 12px;line-height:1.9}
 @media(max-width:800px){.dr-variables{grid-template-columns:1fr!important}.dr-field-table th:first-child,.dr-field-table td:first-child{width:100px}}
-@media(max-width:800px){#post:has(.dictionary-reader){padding:20px!important}.dr-header{display:block}.dr-search{margin-top:22px;width:100%}.dr-workspace{grid-template-columns:1fr;gap:25px}.dr-sidebar{position:static;max-height:240px}.dr-terms{max-height:145px}.dr-main{padding-right:0;min-height:400px}#article-container .dr-content h3,#article-container .dr-content h4{font-size:24px}.dr-content dl{grid-template-columns:1fr;gap:5px}.dr-content dd{margin-bottom:12px}.dr-breadcrumb{margin-bottom:18px}}
+@media(max-width:800px){#post:has(#crypto-glossary){padding:20px!important}.dr-header{display:block}.dr-search{margin-top:22px;width:100%}.dr-workspace{grid-template-columns:1fr;gap:25px}.dr-sidebar{position:static;max-height:240px}.dr-terms{max-height:145px}.dr-main{padding-right:0;min-height:400px}#article-container .dr-content h3,#article-container .dr-content h4{font-size:24px}.dr-content dl{grid-template-columns:1fr;gap:5px}.dr-content dd{margin-bottom:12px}.dr-breadcrumb{margin-bottom:18px}}

@@ -108,7 +108,6 @@ function renderedReader(){
   const dom=new JSDOM(readFileSync('public/archives/5596f036.html','utf8'),{runScripts:'outside-only',url:'http://localhost:4000/archives/5596f036.html'});
   dom.window.requestAnimationFrame=callback=>callback();
   dom.window.HTMLElement.prototype.scrollIntoView=()=>{};
-  dom.window.document.querySelector('#article-container').dataset.nativeMotion='ready';
   for(const file of ['concepts.js','editorial.js','beginner-trading.js','beginner-fields.js','copy-dedup.js','directory-reader.js'])dom.window.eval(readFileSync('source/assets/crypto-glossary/'+file,'utf8'));
   dom.window.document.dispatchEvent(new dom.window.Event('DOMContentLoaded'));
   return dom;

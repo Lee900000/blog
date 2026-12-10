@@ -10,8 +10,8 @@ test('short curated ratio and average definitions explain the concept in ordinar
 });
 
 test('all current main entries have real explanations and examples, not source notes',()=>{
-  const entries=require('../tools/glossary-inventory.cjs').inventory().filter(e=>e.category!=='资料与公式说明');
-  assert.equal(entries.length,413,'no source records silently promoted or removed');
+  const entries=require('../tools/glossary-inventory.cjs').inventory().filter(e=>e.category!=='资料与公式说明'&&e.category!=='传统金融与差价合约');
+  assert.equal(entries.length,412,'market maker now belongs to TradFi and CFD');
   for(const entry of entries){
     assert.ok(entry.copy?.definition?.length>=35,entry.id+' '+entry.title+' definition');
     assert.ok(entry.copy?.example?.length>=25,entry.id+' '+entry.title+' example');
@@ -21,6 +21,15 @@ test('all current main entries have real explanations and examples, not source n
     assert.ok(entry.copy.cautions?.length,entry.id+' caveat');
     assert.ok(entry.copy.sources?.length||(entry.copy.sourceStatus==='unverified'&&entry.copy.sourceNote?.length>=25),entry.id+' references or explicit unresolved status');
   }
+});
+
+test('each TradFi and CFD entry contains a definition in the article',()=>{
+  const entries=require('../tools/glossary-inventory.cjs').inventory().filter(e=>e.category==='传统金融与差价合约');
+  for(const term of ['MT5','展期与换月','盘口与中间价','冲击价','做市商','订单簿撮合','预言机','行情数据商','Hyperliquid','Ondo','ICE']){
+    assert.ok(entries.some(entry=>entry.title.startsWith(term)),term);
+  }
+  for(const entry of entries)assert.ok(entry.paragraphs[0]?.length>=35,entry.title);
+  assert.ok(entries.find(entry=>entry.title.startsWith('做市商')).aliases.includes('pro-record-240'));
 });
 
 test('bankruptcy price separates sourced exchange mechanisms from teaching derivation',()=>{

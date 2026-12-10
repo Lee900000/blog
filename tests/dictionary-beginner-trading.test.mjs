@@ -4,7 +4,7 @@ import { createRequire } from 'node:module';
 import { existsSync } from 'node:fs';
 const require = createRequire(import.meta.url);
 const target = '../source/assets/crypto-glossary/beginner-trading.js';
-const owned = require('../tools/glossary-inventory.cjs').inventory().filter(e => e.category !== '资料与公式说明' && !e.curated && (!/^pro-record-/.test(e.id) || Number(e.id.slice(11)) < 157));
+const owned = require('../tools/glossary-inventory.cjs').inventory().filter(e => e.category !== '资料与公式说明' && e.category !== '传统金融与差价合约' && !e.curated && (!/^pro-record-/.test(e.id) || Number(e.id.slice(11)) < 157));
 test('every introductory and trading entry has substantive beginner copy', () => {
   assert.ok(existsSync(new URL(target, import.meta.url)), 'beginner trading explanations must exist');
   const { records } = require(target);

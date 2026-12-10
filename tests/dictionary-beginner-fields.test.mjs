@@ -9,10 +9,13 @@ const location=new URL('../source/assets/crypto-glossary/beginner-fields.js',imp
 const load=()=>fs.existsSync(location)?require(fileURLToPath(location)):{records:{}};
 
 test('every field-directory entry has a substantive beginner explanation',()=>{
-  const expected=require('../tools/glossary-inventory.cjs').inventory().filter(e=>e.category!=='资料与公式说明'&&!e.curated&&/^pro-record-/.test(e.id)&&Number(e.id.slice(11))>=157);
-  assert.equal(expected.length,200,'inventory partition must remain visible');
+  const inventory=require('../tools/glossary-inventory.cjs').inventory();
+  const expected=inventory.filter(e=>e.category!=='资料与公式说明'&&!e.curated&&/^pro-record-/.test(e.id)&&Number(e.id.slice(11))>=157);
+  const marketMaker=inventory.find(e=>e.category==='传统金融与差价合约'&&e.aliases.includes('pro-record-240'));
+  assert.ok(marketMaker,'market maker retains its field identifier');
+  assert.equal(expected.length,199,'remaining field entries must remain visible');
   const {records}=load();
-  assert.deepEqual(Object.keys(records).sort(),expected.map(e=>e.id).sort());
+  assert.deepEqual(Object.keys(records).sort(),[...expected.map(e=>e.id),'pro-record-240'].sort());
   for(const entry of expected){
     const copy=records[entry.id];
     assert.ok((copy.definition.match(/[\u3400-\u9fff]/g)||[]).length>=35,`${entry.id}: explain what it means and why it matters`);

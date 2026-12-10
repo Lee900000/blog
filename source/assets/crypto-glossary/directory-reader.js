@@ -1,17 +1,8 @@
-/* Read the complete server-rendered dictionary without duplicating its content.
- * Move original nodes, not copies, so animation event handlers and IDs survive. */
+/* Build the searchable directory from the server-rendered dictionary. */
 (() => {
   function mount() {
     const root = document.querySelector('#article-container:has(#crypto-glossary)');
     if (!root || root.dataset.directoryReady) return;
-    if (root.dataset.nativeMotion !== 'ready') {
-      const observer = new MutationObserver(() => {
-        if (root.dataset.nativeMotion === 'ready') { observer.disconnect(); mount(); }
-        if (root.dataset.nativeMotion === 'failed') observer.disconnect();
-      });
-      observer.observe(root, {attributes: true, attributeFilter: ['data-native-motion']});
-      return;
-    }
     root.dataset.directoryReady = 'true';
     let entries = [];
     let topic = '', professionalTopic = '';
@@ -83,6 +74,7 @@
     function publicCategory(entry){
       if(entry.members.length&&entry.members.every(member=>member.nodes[0]?.tagName!=='H3'))return '资料与公式说明';
       if(/^(?:（|本项目|内部代码)|图片公式|专页|未取到|公式索引|档位表|页面$/.test(entry.title))return '资料与公式说明';
+      if(entry.members.some(member=>member.category==='传统金融与差价合约'))return '传统金融与差价合约';
       const text=entry.title+' '+entry.category;
       if(/强平|破产|保证金|风险|速算|杠杆分层|自动减仓|保险基金/.test(text))return '保证金与强平';
       if(/资金费|手续费|费用|返佣|利率|溢价指数|冲击/.test(text))return '费用与资金费率';
@@ -108,16 +100,32 @@
     while (root.firstChild) bank.append(root.firstChild);
     root.append(bank);
     const app = document.createElement('section'); app.className = 'dictionary-reader';
-    app.innerHTML = `<header class="dr-header"><div><span class="dr-kicker">币圈指南 / TRADING LEXICON</span><h1>交易术语字典</h1><p>概念、机制与专业字段，每次读懂一个词。</p></div><label class="dr-search"><span>搜索词条与字段</span><input type="search" placeholder="中文 / English / fundingRate" aria-label="搜索完整词典"></label></header><div class="dr-workspace"><aside class="dr-sidebar"><label class="dr-category-label">分类导航<select aria-label="选择词典分类"></select></label><div class="dr-nav-count" aria-live="polite"></div><nav class="dr-terms" aria-label="术语目录"></nav></aside><div class="dr-main"><div class="dr-breadcrumb"></div><div class="dr-content"></div><section class="dr-evidence"><span>阅读与核对</span><div class="dr-source-links"></div><p>数字算例仅用于解释，并非实时行情或接口返回。原词典“建议命名、未核实、未抓取”等状态保留，不视为当前规则确认。</p></section><footer class="dr-paging"><button type="button" class="dr-prev">← 上一个词条</button><span></span><button type="button" class="dr-next">下一个词条 →</button></footer></div></div>`;
+    app.innerHTML = `<header class="dr-header"><div><span class="dr-kicker">币圈指南 / TRADING LEXICON</span><h1>交易术语字典</h1><p>概念、机制与专业字段，每次读懂一个词。</p></div><label class="dr-search"><span>搜索词条与字段</span><input type="search" placeholder="中文 / English / fundingRate" aria-label="搜索完整词典"></label></header><div class="dr-markets" role="group" aria-label="交易分类"></div><div class="dr-workspace"><aside class="dr-sidebar"><label class="dr-category-label">术语主题<select aria-label="选择词典分类"></select></label><div class="dr-nav-count" aria-live="polite"></div><nav class="dr-terms" aria-label="术语目录"></nav></aside><div class="dr-main"><div class="dr-breadcrumb"></div><div class="dr-content"></div><section class="dr-evidence"><span>词条来源</span><div class="dr-source-links"></div><p>数字算例仅用于解释，并非实时行情或接口返回。原词典“建议命名、未核实、未抓取”等状态保留，不视为当前规则确认。</p></section><footer class="dr-paging"><button type="button" class="dr-prev">← 上一个词条</button><span></span><button type="button" class="dr-next">下一个词条 →</button></footer></div></div>`;
     root.append(app);
     const input=app.querySelector('input'), select=app.querySelector('select'), nav=app.querySelector('nav');
     const content=app.querySelector('.dr-content'), evidence=app.querySelector('.dr-source-links');
     const categories=[...new Set(entries.flatMap(e=>e.categories))];
     for(const name of ['全部分类',...categories]) { const option=document.createElement('option');option.value=name;option.textContent=name;select.append(option); }
-    let shown=entries.slice(), current=null, moved=[];
-    function restore(){for(const item of moved)item.placeholder.replaceWith(item.node);moved=[];}
+    let shown=entries.slice(), current=null, motionController;
+    const allMarkets='全部市场', markets=window.GlossaryMarkets;
+    const marketNav=app.querySelector('.dr-markets');
+    let market=allMarkets;
+    const normalizeSearch=value=>value.toLowerCase().replaceAll('換','换').replaceAll('匯','汇').replaceAll('貨','货').replaceAll('權','权').replaceAll('價','价').replaceAll('約','约');
+    for(const entry of entries){
+      entry.marketInfo=markets?.get(entry.concept);
+      entry.searchText=normalizeSearch(entry.text);
+      entry.searchTitle=normalizeSearch(entry.title);
+    }
+    const marketButtons=new Map();
+    for(const name of [allMarkets,...(markets?.labels||[])]){
+      const button=document.createElement('button');
+      button.type='button';
+      button.textContent=name;
+      button.onclick=()=>{market=name;filter();};
+      marketButtons.set(name,button);
+      marketNav.append(button);
+    }
     function sourceLink(label,url){const a=document.createElement('a');a.textContent=label.replace(/\bF\d+\b/g,code=>referenceConcepts[code]||'官方资料')+' ↗';a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a;}
-    function move(node,target){const placeholder=document.createComment('dictionary-reader-position');node.replaceWith(placeholder);moved.push({node,placeholder});target.append(node);}
     function renderConcept(entry){
       const normalize=value=>value.replace(/\s+/g,' ').trim();
       const copy=entryCopy(entry);
@@ -141,13 +149,6 @@
       const scope=copy?.scope;
       if(scope)paragraph(section('这个例子适用于什么情况'),scope);
       if(copy?.verifiedAt)paragraph(content,'资料核对：'+copy.verifiedAt,'dr-research-date');
-      // Original animation elements keep all of their existing listeners.
-      const animations=new Set();
-      for(const member of entry.members)for(const node of member.nodes){
-        if(node.matches('.gm-expand,.gm,.anim'))animations.add(node);
-        else for(const figure of node.querySelectorAll('.gm-expand,.anim,.gm'))if(!figure.closest('.gm-expand')||figure.matches('.gm-expand'))animations.add(figure);
-      }
-      for(const node of animations)move(node,content);
       const calculator=document.createElement('div');
       calculator.className='dr-calculator-slot';
       content.append(calculator);
@@ -216,14 +217,20 @@
       content.querySelectorAll('details').forEach(detail=>{if(!detail.closest('.dr-calculator-slot'))detail.open=true;});
     }
     function show(entry,updateHash=true){
-      restore();content.replaceChildren();evidence.replaceChildren();current=entry;
-      if(!entry||!entry.hasBody){content.textContent='没有找到有完整说明的匹配词条，请更换关键词或选择全部分类。';app.querySelector('.dr-breadcrumb').textContent='搜索结果';app.querySelector('.dr-prev').disabled=true;app.querySelector('.dr-next').disabled=true;app.querySelector('.dr-paging span').textContent='';return;}
+      motionController?.abort();
+      content.replaceChildren();evidence.replaceChildren();current=entry;
+      evidence.parentElement.hidden=!entry?.hasBody;
+      if(!entry||!entry.hasBody){content.textContent='没有找到有完整说明的匹配词条，请更换关键词或调整筛选。';app.querySelector('.dr-breadcrumb').textContent='搜索结果';app.querySelector('.dr-prev').disabled=true;app.querySelector('.dr-next').disabled=true;app.querySelector('.dr-paging span').textContent='';return;}
       renderConcept(entry);
+      motionController=new AbortController();
+      const headings=entry.members.map(member=>member.nodes[0]).filter(node=>node?.tagName==='H3');
+      window.GlossaryMotion?.mount(content,headings.map(node=>node.textContent),motionController.signal);
       content.classList.toggle('professional-record',entry.professional);
-      app.querySelector('.dr-breadcrumb').textContent=entry.category;
-      const existing=entryCopy(entry)?[]:entry.nodes.flatMap(node=>[...node.querySelectorAll('a[href]')]).filter(a=>{try{return /(^|\.)(okx\.com|binance\.com|binance\.info)$/.test(new URL(a.href).hostname);}catch(_){return false;}});
+      app.querySelector('.dr-breadcrumb').textContent=[entry.category,...(markets?.labels.filter(name=>entry.marketInfo?.markets.has(name))||[])].join(' · ');
+      const existing=entryCopy(entry)?[]:entry.nodes.flatMap(node=>[...node.querySelectorAll('a[href]')]).filter(a=>{try{return /(^|\.)(okx\.com|binance\.com|binance\.info|bitunix\.com|cmegroup\.com|metatrader5\.com|ice\.com|bis\.org|fca\.org\.uk|ig\.com|pyth\.network|hyperliquid\.gitbook\.io|ondo\.finance)$/.test(new URL(a.href).hostname);}catch(_){return false;}});
       const unique=new Map([...evidence.querySelectorAll('a')].map(a=>[a.href,a.textContent.trim().replace(/ ↗$/,'')]));
       for(const a of existing)if(!unique.has(a.href))unique.set(a.href,a.textContent.trim());
+      for(const [label,url] of entry.marketInfo?.sources||[])if(!unique.has(url))unique.set(url,label);
       evidence.replaceChildren();
       for(const [url,label]of unique)evidence.append(sourceLink(label||'词条原文官方来源',url));
       if(!unique.size&&entryCopy(entry)?.sourceStatus!=='unverified'){
@@ -235,25 +242,23 @@
       const i=shown.indexOf(entry);app.querySelector('.dr-paging span').textContent='共 '+shown.length+' 个匹配概念';
       app.querySelector('.dr-prev').disabled=i<=0;app.querySelector('.dr-next').disabled=i<0||i>=shown.length-1;
       if(updateHash){history.replaceState(null,'','#'+encodeURIComponent(entry.id));app.querySelector('.dr-main').scrollIntoView({block:'start',behavior:'instant'});}
-      // Original SVG animations restart when their original element is displayed.
-      content.querySelectorAll('.anim').forEach(figure=>{figure.classList.remove('play');requestAnimationFrame(()=>figure.classList.add('play'));});
     }
-    function filter(){
-      const query=input.value.trim().toLowerCase(), category=select.value;
-      shown=entries.filter(e=>e.hasBody&&(category==='全部分类'?(query||e.category!=='资料与公式说明'):e.categories.includes(category))&&(!query||e.text.includes(query)));
-      if(query)shown.sort((a,b)=>Number(b.title.toLowerCase().includes(query))-Number(a.title.toLowerCase().includes(query)));
+    function filter(preferred,updateHash=false){
+      const query=normalizeSearch(input.value.trim()), category=select.value;
+      for(const [name,button] of marketButtons)button.setAttribute('aria-pressed',String(name===market));
+      shown=entries.filter(e=>e.hasBody&&(category==='全部分类'?(query||e.category!=='资料与公式说明'):e.categories.includes(category))&&(market===allMarkets||e.marketInfo?.markets.has(market))&&(!query||e.searchText.includes(query)));
+      if(query)shown.sort((a,b)=>Number(b.searchTitle.includes(query))-Number(a.searchTitle.includes(query)));
       nav.replaceChildren();app.querySelector('.dr-nav-count').textContent=shown.length+' 个词条 / 章节';
       for(const entry of shown){const b=document.createElement('button');b.type='button';b.textContent=entry.title;b.title=entry.title;b.dataset.id=entry.id;b.onclick=()=>show(entry);nav.append(b);}
-      show(shown.includes(current)?current:shown[0],false);
+      show(preferred||(!query&&shown.includes(current)?current:shown[0]),updateHash);
     }
-    input.addEventListener('input',filter);select.addEventListener('change',filter);
+    input.addEventListener('input',()=>filter());select.addEventListener('change',()=>filter());
     app.querySelector('.dr-prev').onclick=()=>show(shown[shown.indexOf(current)-1]);
     app.querySelector('.dr-next').onclick=()=>show(shown[shown.indexOf(current)+1]);
     // Internal glossary links select the corresponding entry instead of scrolling hidden text.
-    content.addEventListener('click',event=>{const a=event.target.closest('a[href^="#"]');if(!a)return;let id;try{id=decodeURIComponent(a.hash.slice(1));}catch(_){return;}const entry=entries.find(e=>e.aliasIds.includes(id)||e.nodes.some(n=>n.id===id||Array.from(n.querySelectorAll('[id]')).some(x=>x.id===id)));if(entry){event.preventDefault();select.value='全部分类';input.value='';filter();show(entry);}});
-    filter();
+    content.addEventListener('click',event=>{const a=event.target.closest('a[href^="#"]');if(!a)return;let id;try{id=decodeURIComponent(a.hash.slice(1));}catch(_){return;}const entry=entries.find(e=>e.aliasIds.includes(id)||e.nodes.some(n=>n.id===id||Array.from(n.querySelectorAll('[id]')).some(x=>x.id===id)));if(entry){event.preventDefault();select.value='全部分类';input.value='';market=allMarkets;filter(entry,true);}});
     let hash;try{hash=decodeURIComponent(location.hash.slice(1));}catch(_){hash='';}
-    show(entries.find(e=>e.hasBody&&e.aliasIds.includes(hash))||entries.find(e=>e.title.includes('USDT / U'))||shown[0],false);
+    filter(entries.find(e=>e.hasBody&&e.aliasIds.includes(hash))||entries.find(e=>e.hasBody&&e.title.includes('USDT / U')));
     root.dataset.directoryEntries=String(entries.length);
     root.dataset.directoryRawEntries=String(rawCount);
   }
