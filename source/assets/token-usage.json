@@ -1,15 +1,15 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-18T23:01:05.715Z",
+  "generatedAt": "2026-12-19T02:01:07.331Z",
   "timezone": "Asia/Tokyo",
   "days": 132,
   "totals": {
-    "inputTokens": 109867378,
-    "outputTokens": 32459497,
+    "inputTokens": 110373466,
+    "outputTokens": 32481310,
     "cacheCreationTokens": 133885130,
-    "cacheReadTokens": 6706164975,
-    "costUsd": 4800.773134400003,
-    "totalTokens": 6982376980
+    "cacheReadTokens": 6717673405,
+    "costUsd": 4805.578771900003,
+    "totalTokens": 6994413311
   },
   "agents": [
     {
@@ -35,11 +35,11 @@
     {
       "id": "hermes",
       "name": "Hermes",
-      "inputTokens": 64844719,
-      "outputTokens": 4072996,
+      "inputTokens": 64929607,
+      "outputTokens": 4078446,
       "cacheCreationTokens": 0,
-      "cacheReadTokens": 793482275,
-      "costUsd": 1412.6727819999994,
+      "cacheReadTokens": 793814355,
+      "costUsd": 1413.3858869999995,
       "models": [
         "gpt-5.6-sol",
         "gpt-5.6-terra",
@@ -52,16 +52,16 @@
         "gpt-6.1-sol",
         "gpt-6-sol"
       ],
-      "totalTokens": 862399990
+      "totalTokens": 862822408
     },
     {
       "id": "codex",
       "name": "Codex",
-      "inputTokens": 39876568,
-      "outputTokens": 1241970,
+      "inputTokens": 40297768,
+      "outputTokens": 1258333,
       "cacheCreationTokens": 0,
-      "cacheReadTokens": 625956997,
-      "costUsd": 316.18904724999993,
+      "cacheReadTokens": 637133347,
+      "costUsd": 320.28157974999993,
       "models": [
         "gpt-5.6-sol",
         "gpt-6-astra",
@@ -71,7 +71,7 @@
         "gpt-6.1-terra",
         "gpt-6.2-sol"
       ],
-      "totalTokens": 667075535
+      "totalTokens": 678689448
     },
     {
       "id": "deepseek",
@@ -6509,11 +6509,11 @@
       }
     },
     "2026-12-19": {
-      "inputTokens": 311558,
-      "outputTokens": 202158,
+      "inputTokens": 817646,
+      "outputTokens": 223971,
       "cacheCreationTokens": 1063874,
-      "cacheReadTokens": 41666586,
-      "costUsd": 34.641643500000015,
+      "cacheReadTokens": 53175016,
+      "costUsd": 39.44728100000001,
       "models": {
         "gpt-6.2-sol": {
           "inputTokens": 311124,
@@ -6521,6 +6521,14 @@
           "cacheCreationTokens": 0,
           "cacheReadTokens": 2770098,
           "costUsd": 1.5804495,
+          "costComplete": true
+        },
+        "gpt-6-luna": {
+          "inputTokens": 421200,
+          "outputTokens": 16363,
+          "cacheCreationTokens": 0,
+          "cacheReadTokens": 11176350,
+          "costUsd": 4.0925325,
           "costComplete": true
         },
         "claude-opus-4-8": {
@@ -6548,7 +6556,28 @@
           "costComplete": true
         }
       },
-      "sources": {}
+      "sources": {
+        "hermes": {
+          "inputTokens": 84888,
+          "outputTokens": 5450,
+          "cacheCreationTokens": 0,
+          "cacheReadTokens": 332080,
+          "costUsd": 0.713105,
+          "costComplete": true,
+          "totalTokens": 422418,
+          "models": {
+            "gpt-6-astra": {
+              "inputTokens": 84888,
+              "outputTokens": 5450,
+              "cacheCreationTokens": 0,
+              "cacheReadTokens": 332080,
+              "costUsd": 0.713105,
+              "costComplete": true,
+              "totalTokens": 422418
+            }
+          }
+        }
+      }
     }
   }
 }
