@@ -1,25 +1,25 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-19T02:01:07.331Z",
+  "generatedAt": "2026-12-19T03:31:08.725Z",
   "timezone": "Asia/Tokyo",
   "days": 132,
   "totals": {
-    "inputTokens": 110373466,
-    "outputTokens": 32481310,
-    "cacheCreationTokens": 133885130,
-    "cacheReadTokens": 6717673405,
-    "costUsd": 4805.578771900003,
-    "totalTokens": 6994413311
+    "inputTokens": 111121707,
+    "outputTokens": 32632811,
+    "cacheCreationTokens": 134342024,
+    "cacheReadTokens": 6749911004,
+    "costUsd": 4829.867107900002,
+    "totalTokens": 7028007546
   },
   "agents": [
     {
       "id": "claude-code",
       "name": "Claude Code",
-      "inputTokens": 113427,
-      "outputTokens": 26495863,
-      "cacheCreationTokens": 133885130,
-      "cacheReadTokens": 5214946467,
-      "costUsd": 3058.5316131499994,
+      "inputTokens": 113699,
+      "outputTokens": 26632498,
+      "cacheCreationTokens": 134342024,
+      "cacheReadTokens": 5239545862,
+      "costUsd": 3078.8174856499995,
       "models": [
         "claude-sonnet-5",
         "claude-opus-5",
@@ -30,7 +30,7 @@
         "claude-haiku-4-5-20251001",
         "claude-haiku-5-5"
       ],
-      "totalTokens": 5375440887
+      "totalTokens": 5400634083
     },
     {
       "id": "hermes",
@@ -57,11 +57,11 @@
     {
       "id": "codex",
       "name": "Codex",
-      "inputTokens": 40297768,
-      "outputTokens": 1258333,
+      "inputTokens": 41045737,
+      "outputTokens": 1273199,
       "cacheCreationTokens": 0,
-      "cacheReadTokens": 637133347,
-      "costUsd": 320.28157974999993,
+      "cacheReadTokens": 644771551,
+      "costUsd": 324.28404324999997,
       "models": [
         "gpt-5.6-sol",
         "gpt-6-astra",
@@ -71,7 +71,7 @@
         "gpt-6.1-terra",
         "gpt-6.2-sol"
       ],
-      "totalTokens": 678689448
+      "totalTokens": 687090487
     },
     {
       "id": "deepseek",
@@ -6509,18 +6509,18 @@
       }
     },
     "2026-12-19": {
-      "inputTokens": 817646,
-      "outputTokens": 223971,
-      "cacheCreationTokens": 1063874,
-      "cacheReadTokens": 53175016,
-      "costUsd": 39.44728100000001,
+      "inputTokens": 1565887,
+      "outputTokens": 375472,
+      "cacheCreationTokens": 1520768,
+      "cacheReadTokens": 85412615,
+      "costUsd": 63.735617,
       "models": {
         "gpt-6.2-sol": {
-          "inputTokens": 311124,
-          "outputTokens": 7341,
+          "inputTokens": 1059093,
+          "outputTokens": 22207,
           "cacheCreationTokens": 0,
-          "cacheReadTokens": 2770098,
-          "costUsd": 1.5804495,
+          "cacheReadTokens": 10408302,
+          "costUsd": 5.582913,
           "costComplete": true
         },
         "gpt-6-luna": {
@@ -6539,20 +6539,20 @@
           "costUsd": 2.0690375000000003,
           "costComplete": true
         },
+        "claude-opus-5-5": {
+          "inputTokens": 640,
+          "outputTokens": 295308,
+          "cacheCreationTokens": 1255332,
+          "cacheReadTokens": 56982463,
+          "costUsd": 48.43045150000002,
+          "costComplete": true
+        },
         "claude-sonnet-5-5": {
           "inputTokens": 46,
           "outputTokens": 25949,
           "cacheCreationTokens": 230726,
           "cacheReadTokens": 3579495,
           "costUsd": 2.8475774999999994,
-          "costComplete": true
-        },
-        "claude-opus-5-5": {
-          "inputTokens": 368,
-          "outputTokens": 158673,
-          "cacheCreationTokens": 798438,
-          "cacheReadTokens": 32383068,
-          "costUsd": 28.144579000000004,
           "costComplete": true
         }
       },
