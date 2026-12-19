@@ -1,25 +1,25 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-19T07:01:08.108Z",
+  "generatedAt": "2026-12-19T15:15:04.793Z",
   "timezone": "Asia/Tokyo",
   "days": 132,
   "totals": {
-    "inputTokens": 111305313,
-    "outputTokens": 32764136,
-    "cacheCreationTokens": 134749720,
-    "cacheReadTokens": 6775592963,
-    "costUsd": 4849.601416025002,
-    "totalTokens": 7054412132
+    "inputTokens": 111306377,
+    "outputTokens": 33188524,
+    "cacheCreationTokens": 136081568,
+    "cacheReadTokens": 6859199651,
+    "costUsd": 4915.3382600250025,
+    "totalTokens": 7139776120
   },
   "agents": [
     {
       "id": "claude-code",
       "name": "Claude Code",
-      "inputTokens": 113973,
-      "outputTokens": 26759672,
-      "cacheCreationTokens": 134749720,
-      "cacheReadTokens": 5262767313,
-      "costUsd": 3097.4160717749996,
+      "inputTokens": 115037,
+      "outputTokens": 27184060,
+      "cacheCreationTokens": 136081568,
+      "cacheReadTokens": 5346374001,
+      "costUsd": 3163.1529157749997,
       "models": [
         "claude-sonnet-5",
         "claude-opus-5",
@@ -30,7 +30,7 @@
         "claude-haiku-4-5-20251001",
         "claude-haiku-5-5"
       ],
-      "totalTokens": 5424390678
+      "totalTokens": 5509754666
     },
     {
       "id": "hermes",
@@ -6509,11 +6509,11 @@
       }
     },
     "2026-12-19": {
-      "inputTokens": 1749493,
-      "outputTokens": 506797,
-      "cacheCreationTokens": 1928464,
-      "cacheReadTokens": 111094574,
-      "costUsd": 83.469925125,
+      "inputTokens": 1750557,
+      "outputTokens": 931185,
+      "cacheCreationTokens": 3260312,
+      "cacheReadTokens": 194701262,
+      "costUsd": 149.20676912500005,
       "models": {
         "gpt-6.2-sol": {
           "inputTokens": 1242425,
@@ -6531,20 +6531,20 @@
           "costUsd": 4.0925325,
           "costComplete": true
         },
+        "claude-opus-5-5": {
+          "inputTokens": 1970,
+          "outputTokens": 842765,
+          "cacheCreationTokens": 2962865,
+          "cacheReadTokens": 163775907,
+          "costUsd": 132.5955785000001,
+          "costComplete": true
+        },
         "claude-opus-4-8": {
           "inputTokens": 20,
           "outputTokens": 10195,
           "cacheCreationTokens": 34710,
           "cacheReadTokens": 2933925,
           "costUsd": 2.0690375000000003,
-          "costComplete": true
-        },
-        "claude-opus-5-5": {
-          "inputTokens": 906,
-          "outputTokens": 418377,
-          "cacheCreationTokens": 1631017,
-          "cacheReadTokens": 80169219,
-          "costUsd": 66.85873449999997,
           "costComplete": true
         },
         "claude-sonnet-5-5": {
