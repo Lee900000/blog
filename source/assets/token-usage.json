@@ -1,25 +1,25 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-31T15:15:13.008Z",
+  "generatedAt": "2027-01-01T15:15:15.781Z",
   "timezone": "Asia/Tokyo",
-  "days": 147,
+  "days": 148,
   "totals": {
-    "inputTokens": 115181316,
-    "outputTokens": 43125483,
-    "cacheCreationTokens": 197898310,
-    "cacheReadTokens": 8647959354,
-    "costUsd": 6306.254438175002,
-    "totalTokens": 9004164463
+    "inputTokens": 115494090,
+    "outputTokens": 43312507,
+    "cacheCreationTokens": 199420929,
+    "cacheReadTokens": 8673945372,
+    "costUsd": 6334.758317675002,
+    "totalTokens": 9032172898
   },
   "agents": [
     {
       "id": "claude-code",
       "name": "Claude Code",
-      "inputTokens": 132557,
-      "outputTokens": 36937076,
-      "cacheCreationTokens": 197898310,
-      "cacheReadTokens": 7069569386,
-      "costUsd": 4519.746073675,
+      "inputTokens": 132835,
+      "outputTokens": 37119332,
+      "cacheCreationTokens": 199420929,
+      "cacheReadTokens": 7092838762,
+      "costUsd": 4546.718032674999,
       "models": [
         "claude-sonnet-5",
         "claude-opus-5",
@@ -32,7 +32,7 @@
         "claude-sonnet-5-6",
         "claude-opus-5-6"
       ],
-      "totalTokens": 7304537329
+      "totalTokens": 7329511858
     },
     {
       "id": "hermes",
@@ -59,11 +59,11 @@
     {
       "id": "codex",
       "name": "Codex",
-      "inputTokens": 43907339,
-      "outputTokens": 1357462,
+      "inputTokens": 44219835,
+      "outputTokens": 1362230,
       "cacheCreationTokens": 0,
-      "cacheReadTokens": 697860152,
-      "costUsd": 355.21482949999984,
+      "cacheReadTokens": 700576794,
+      "costUsd": 356.74674999999985,
       "models": [
         "gpt-5.6-sol",
         "gpt-6-astra",
@@ -75,7 +75,7 @@
         "gpt-6.2-sol",
         "gpt-6.3-astra"
       ],
-      "totalTokens": 743124953
+      "totalTokens": 746158859
     },
     {
       "id": "deepseek",
@@ -7465,18 +7465,60 @@
       }
     },
     "2027-01-01": {
-      "inputTokens": 12,
-      "outputTokens": 8446,
-      "cacheCreationTokens": 17708,
-      "cacheReadTokens": 1345855,
-      "costUsd": 0.6367304999999999,
+      "inputTokens": 312758,
+      "outputTokens": 183628,
+      "cacheCreationTokens": 1477719,
+      "cacheReadTokens": 25179981,
+      "costUsd": 27.941680399999992,
+      "models": {
+        "gpt-6-luna": {
+          "inputTokens": 312496,
+          "outputTokens": 4768,
+          "cacheCreationTokens": 0,
+          "cacheReadTokens": 2716642,
+          "costUsd": 1.5319204999999998,
+          "costComplete": true
+        },
+        "claude-sonnet-5-6": {
+          "inputTokens": 58,
+          "outputTokens": 19043,
+          "cacheCreationTokens": 130826,
+          "cacheReadTokens": 4974198,
+          "costUsd": 2.5630343999999994,
+          "costComplete": true
+        },
+        "claude-opus-5-6": {
+          "inputTokens": 186,
+          "outputTokens": 153593,
+          "cacheCreationTokens": 1256138,
+          "cacheReadTokens": 16461570,
+          "costUsd": 22.269699999999993,
+          "costComplete": true
+        },
+        "claude-opus-5-5": {
+          "inputTokens": 18,
+          "outputTokens": 6224,
+          "cacheCreationTokens": 90755,
+          "cacheReadTokens": 1027571,
+          "costUsd": 1.5770255,
+          "costComplete": true
+        }
+      },
+      "sources": {}
+    },
+    "2027-01-02": {
+      "inputTokens": 28,
+      "outputTokens": 11842,
+      "cacheCreationTokens": 62608,
+      "cacheReadTokens": 2151892,
+      "costUsd": 1.1989295999999998,
       "models": {
         "claude-sonnet-5-6": {
-          "inputTokens": 12,
-          "outputTokens": 8446,
-          "cacheCreationTokens": 17708,
-          "cacheReadTokens": 1345855,
-          "costUsd": 0.6367304999999999,
+          "inputTokens": 28,
+          "outputTokens": 11842,
+          "cacheCreationTokens": 62608,
+          "cacheReadTokens": 2151892,
+          "costUsd": 1.1989295999999998,
           "costComplete": true
         }
       },
