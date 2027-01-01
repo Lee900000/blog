@@ -1,25 +1,25 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2027-01-01T15:15:15.781Z",
+  "generatedAt": "2027-01-01T23:01:29.889Z",
   "timezone": "Asia/Tokyo",
   "days": 148,
   "totals": {
-    "inputTokens": 115494090,
-    "outputTokens": 43312507,
-    "cacheCreationTokens": 199420929,
-    "cacheReadTokens": 8673945372,
-    "costUsd": 6334.758317675002,
-    "totalTokens": 9032172898
+    "inputTokens": 115494600,
+    "outputTokens": 43622169,
+    "cacheCreationTokens": 201525478,
+    "cacheReadTokens": 8721849411,
+    "costUsd": 6382.919220975002,
+    "totalTokens": 9082491658
   },
   "agents": [
     {
       "id": "claude-code",
       "name": "Claude Code",
-      "inputTokens": 132835,
-      "outputTokens": 37119332,
-      "cacheCreationTokens": 199420929,
-      "cacheReadTokens": 7092838762,
-      "costUsd": 4546.718032674999,
+      "inputTokens": 133345,
+      "outputTokens": 37428994,
+      "cacheCreationTokens": 201525478,
+      "cacheReadTokens": 7140742801,
+      "costUsd": 4594.878935974999,
       "models": [
         "claude-sonnet-5",
         "claude-opus-5",
@@ -32,7 +32,7 @@
         "claude-sonnet-5-6",
         "claude-opus-5-6"
       ],
-      "totalTokens": 7329511858
+      "totalTokens": 7379830618
     },
     {
       "id": "hermes",
@@ -7507,18 +7507,42 @@
       "sources": {}
     },
     "2027-01-02": {
-      "inputTokens": 28,
-      "outputTokens": 11842,
-      "cacheCreationTokens": 62608,
-      "cacheReadTokens": 2151892,
-      "costUsd": 1.1989295999999998,
+      "inputTokens": 538,
+      "outputTokens": 321504,
+      "cacheCreationTokens": 2167157,
+      "cacheReadTokens": 50055931,
+      "costUsd": 49.3598329,
       "models": {
+        "claude-opus-5-6": {
+          "inputTokens": 208,
+          "outputTokens": 168828,
+          "cacheCreationTokens": 1109538,
+          "cacheReadTokens": 21813264,
+          "costUsd": 26.223751999999998,
+          "costComplete": true
+        },
         "claude-sonnet-5-6": {
-          "inputTokens": 28,
-          "outputTokens": 11842,
-          "cacheCreationTokens": 62608,
-          "cacheReadTokens": 2151892,
-          "costUsd": 1.1989295999999998,
+          "inputTokens": 134,
+          "outputTokens": 65289,
+          "cacheCreationTokens": 595875,
+          "cacheReadTokens": 11716673,
+          "costUsd": 8.0699889,
+          "costComplete": true
+        },
+        "claude-opus-5-5": {
+          "inputTokens": 196,
+          "outputTokens": 87387,
+          "cacheCreationTokens": 461744,
+          "cacheReadTokens": 16525994,
+          "costUsd": 15.066092,
+          "costComplete": true
+        },
+        "<synthetic>": {
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "cacheCreationTokens": 0,
+          "cacheReadTokens": 0,
+          "costUsd": 0,
           "costComplete": true
         }
       },
